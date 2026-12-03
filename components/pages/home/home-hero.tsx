@@ -18,18 +18,20 @@ export default function HomeHero({ ...props }: {
         <div className='flex flex-col-reverse md:flex-row justify-between'>
           <div className='flex flex-col items-start'>
             <h1 className='w-full max-w-[60rem] -ml-1 md:-ml-2 text-[14vw] lg:text-[10vw] font-light tracking-tighter leading-none'>
-              {heading}
+              {heading ?? 'Dardan Asllani'}
             </h1>
             <p className='max-w-lg mt-6 md:mt-8 mb-8 md:mb-12 text-lg md:text-2xl font-light tracking-tight'>
               {paragraph}
             </p>
-            <Button
-              href={btnDestination}
-              variant="default"
-              size="default"
-            >
-              {btnText}
-            </Button>
+            {btnText && btnDestination && (
+              <Button
+                href={btnDestination}
+                variant="default"
+                size="default"
+              >
+                {btnText}
+              </Button>
+            )}
           </div>
           {image && (
           <div>

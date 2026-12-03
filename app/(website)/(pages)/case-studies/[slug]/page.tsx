@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { notFound } from 'next/navigation'
 import { draftMode } from "next/headers";
 import { fetchCaseStudyBySlug } from '@/sanity/lib/fetches'
 import { generateStaticSlugs } from "@/utils/generate-static-slugs";
@@ -15,9 +16,9 @@ export async function generateMetadata({ params }: CaseStudyPageProps): Promise<
   const caseStudy = await fetchCaseStudyBySlug(params.slug)
 
   return {
-    title: caseStudy.metaTitle,
-    description: caseStudy.metaDescription,
-    keywords: caseStudy.metaKeywords,
+    title: caseStudy?.metaTitle,
+    description: caseStudy?.metaDescription,
+    keywords: caseStudy?.metaKeywords,
   }
 }
 
@@ -28,6 +29,7 @@ export async function generateStaticParams() {
 export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
   const caseStudy = await fetchCaseStudyBySlug(params.slug)
+  if (!caseStudy) notFound()
   const isDraftMode = draftMode().isEnabled;
 
   if (isDraftMode && process.env.SANITY_API_READ_TOKEN) {

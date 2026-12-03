@@ -42,6 +42,7 @@ export default function DesktopNavbar({ settings }: NavbarProps) {
               </Link>
            </li>
           ))}
+          {navbarButtonText && navbarButtonLink && (
           <li>
             <Button
               href={navbarButtonLink}
@@ -54,6 +55,7 @@ export default function DesktopNavbar({ settings }: NavbarProps) {
               {navbarButtonText}
             </Button>
           </li>
+          )}
         </ul>
       </nav>
     </header>

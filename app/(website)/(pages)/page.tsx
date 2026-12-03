@@ -60,8 +60,8 @@ export default async function Home() {
         btnText={page.btnText}
         btnDestination={page.btnDestination}
       />
-      <HomeCaseStudies caseStudies={caseStudies} />
-      <HomeLatestPosts posts={posts} />
+      {caseStudies?.length > 0 && <HomeCaseStudies caseStudies={caseStudies} />}
+      {posts?.length > 0 && <HomeLatestPosts posts={posts} />}
     </>
   )
 }

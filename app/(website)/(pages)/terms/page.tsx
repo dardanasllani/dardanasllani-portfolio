@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import { notFound } from 'next/navigation'
 import Container from '@/components/global/container'
 import { fetchTermsPage } from '@/sanity/lib/fetches'
 import PortableTextEditor from '@/components/portable-text'
@@ -8,16 +9,19 @@ export async function generateMetadata(): Promise<Metadata> {
   const page = await fetchTermsPage()
 
   return {
-    title: page.metaTitle,
-    description: page.metaDescription,
-    keywords: page.metaKeywords,
+    title: page?.metaTitle,
+    description: page?.metaDescription,
+    keywords: page?.metaKeywords,
   }
 }
 
 export default async function TermsPage() {
 
   const page = await fetchTermsPage()
-  
+
+  // No content in Sanity yet (or Sanity not connected)
+  if (!page) notFound()
+
   return (
     <div className='py-16'>
       <Container>

@@ -70,13 +70,15 @@ function Menu({ settings, setShowMenu }: {
             </Link>
           </li>
         ))}
-        <Button
-          variant="default"
-          href={`${navbarButtonLink}`} 
-          className='text-xl py-7 px-5'
-        >
-          {navbarButtonText}
-        </Button>
+        {navbarButtonText && navbarButtonLink && (
+          <Button
+            variant="default"
+            href={`${navbarButtonLink}`} 
+            className='text-xl py-7 px-5'
+          >
+            {navbarButtonText}
+          </Button>
+        )}
       </ul>
     </nav>
   )

@@ -9,9 +9,9 @@ export async function generateMetadata(): Promise<Metadata> {
   const page = await fetchContactPage()
 
   return {
-    title: page.metaTitle,
-    description: page.metaDescription,
-    keywords: page.metaKeywords,
+    title: page?.metaTitle,
+    description: page?.metaDescription,
+    keywords: page?.metaKeywords,
   }
 }
 
@@ -24,7 +24,7 @@ export default async function ContactPage() {
       <Container>
         <div className='flex flex-col lg:flex-row gap-16 lg:gap-40'>
           <h1 className='flex-none -ml-1 text-3xl md:text-4xl leading-none tracking-tighter'>
-            {page.heading}
+            {page?.heading ?? 'Contact'}
           </h1>
           <div className='flex-1'>
           <ContactForm />

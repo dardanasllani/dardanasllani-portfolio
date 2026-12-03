@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { notFound } from 'next/navigation'
 import { draftMode } from "next/headers";
 import { fetchPostBySlug } from '@/sanity/lib/fetches'
 import PreviewProvider from "@/providers/preview-provider";
@@ -15,9 +16,9 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
   const post = await fetchPostBySlug(params.slug)
 
   return {
-    title: post.metaTitle,
-    description: post.metaDescription,
-    keywords: post.metaKeywords,
+    title: post?.metaTitle,
+    description: post?.metaDescription,
+    keywords: post?.metaKeywords,
   }
 }
 
@@ -29,6 +30,7 @@ export default async function PostPage({ params }: PostPageProps) {
 
   const isDraftMode = draftMode().isEnabled
   const post = await fetchPostBySlug(params.slug)
+  if (!post) notFound()
 
   if (isDraftMode && process.env.SANITY_API_READ_TOKEN) {
     return (

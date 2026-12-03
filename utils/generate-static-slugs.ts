@@ -2,9 +2,10 @@ import 'server-only'
 
 import { groq } from 'next-sanity'
 import { client } from '../sanity/config/sanity.client'
-import { readToken } from '../sanity/config/sanity.api'
+import { isSanityConfigured, readToken } from '../sanity/config/sanity.api'
 
-export function generateStaticSlugs(type: string) {
+export async function generateStaticSlugs(type: string) {
+  if (!isSanityConfigured) return []
   return client
     .withConfig({ token: readToken, perspective: 'published' })
     .fetch<string[]>(
