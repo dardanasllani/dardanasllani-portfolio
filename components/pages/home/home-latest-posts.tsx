@@ -15,7 +15,7 @@ export default function HomeLatestPosts({ posts }: {
         </h2>
         <hr className='mt-8'/>
         <ul className='grid grid-cols-1 lg:grid-cols-3 gap-8 mt-12'>
-          {posts.slice(0, 3).map((post) => (
+          {posts?.slice(0, 3).map((post) => (
             <li key={post.title}>
               <BlogCard post={post} />
             </li>

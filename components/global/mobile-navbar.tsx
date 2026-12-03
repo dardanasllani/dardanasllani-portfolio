@@ -60,7 +60,7 @@ function Menu({ settings, setShowMenu }: {
         onClick={() => setShowMenu(false)}
         className='flex-col items-center list-none h-[100%] w-[100%]'
       >
-        {navbarMenuItems.map(item => (
+        {navbarMenuItems?.map(item => (
           <li key={item.title} className='mb-8'>
             <Link 
               href={`${item.link}`}

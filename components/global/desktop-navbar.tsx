@@ -31,7 +31,7 @@ export default function DesktopNavbar({ settings }: NavbarProps) {
       <Logo text={logoText} />
       <nav>
         <ul className='hidden md:flex gap-8 items-center list-none'>
-          {navbarMenuItems.map(item => (
+          {navbarMenuItems?.map(item => (
             <li key={item._id}>
               <Link 
                 href={`${item.link}`}

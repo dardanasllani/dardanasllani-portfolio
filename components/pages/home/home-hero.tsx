@@ -31,6 +31,7 @@ export default function HomeHero({ ...props }: {
               {btnText}
             </Button>
           </div>
+          {image && (
           <div>
             <Image 
               src={image}
@@ -41,6 +42,7 @@ export default function HomeHero({ ...props }: {
               className='w-20 md:w-40 lg:w-48 mb-10 md:mb-0 mt-10 md:mt-20 object-contain'
             />
           </div>
+          )}
         </div>
       </Container>
     </section>

@@ -1,0 +1,9 @@
+# Build the Next.js app on Netlify. Netlify detects Next.js and runs it with its
+# Next.js runtime (server rendering, /studio, API routes, revalidation).
+# These settings override the build settings in the Netlify UI.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
