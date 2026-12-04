@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T09:24:21+00:00",
+  "title": "Design System: Dardan Asllani",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Thermal White",
+        "canonical": "oklch(95.5% 0.005 146)",
+        "tonalRamp": [
+          "oklch(15% 0.005 146)",
+          "oklch(25% 0.005 146)",
+          "oklch(35% 0.005 146)",
+          "oklch(45% 0.005 146)",
+          "oklch(55% 0.005 146)",
+          "oklch(68% 0.005 146)",
+          "oklch(82% 0.005 146)",
+          "oklch(95% 0.005 146)"
+        ],
+        "cssVar": "--paper (customer stock)"
+      },
+      "paper-merchant": {
+        "role": "neutral",
+        "displayName": "Merchant Yellow",
+        "canonical": "oklch(88.2% 0.133 96)",
+        "tonalRamp": [
+          "oklch(15% 0.048 96)",
+          "oklch(25% 0.069 96)",
+          "oklch(35% 0.090 96)",
+          "oklch(45% 0.112 96)",
+          "oklch(55% 0.133 96)",
+          "oklch(68% 0.105 96)",
+          "oklch(82% 0.075 96)",
+          "oklch(95% 0.048 96)"
+        ],
+        "cssVar": "--paper under [data-copy='merchant']"
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Heat Ink",
+        "canonical": "oklch(22.7% 0.014 298)",
+        "tonalRamp": [
+          "oklch(15% 0.014 298)",
+          "oklch(25% 0.014 298)",
+          "oklch(35% 0.014 298)",
+          "oklch(45% 0.014 298)",
+          "oklch(55% 0.014 298)",
+          "oklch(68% 0.014 298)",
+          "oklch(82% 0.014 298)",
+          "oklch(95% 0.014 298)"
+        ]
+      },
+      "red": {
+        "role": "secondary",
+        "displayName": "Authorization Red",
+        "canonical": "oklch(53.0% 0.207 22)",
+        "tonalRamp": [
+          "oklch(15% 0.075 22)",
+          "oklch(25% 0.108 22)",
+          "oklch(35% 0.141 22)",
+          "oklch(45% 0.174 22)",
+          "oklch(55% 0.207 22)",
+          "oklch(68% 0.164 22)",
+          "oklch(82% 0.118 22)",
+          "oklch(95% 0.075 22)"
+        ],
+        "cssVar": "--red / --color-red (customer stock)"
+      },
+      "red-merchant": {
+        "role": "secondary",
+        "displayName": "Authorization Red, merchant stock",
+        "canonical": "oklch(45.6% 0.178 22)",
+        "tonalRamp": [
+          "oklch(15% 0.064 22)",
+          "oklch(25% 0.092 22)",
+          "oklch(35% 0.121 22)",
+          "oklch(45% 0.149 22)",
+          "oklch(55% 0.178 22)",
+          "oklch(68% 0.141 22)",
+          "oklch(82% 0.101 22)",
+          "oklch(95% 0.064 22)"
+        ],
+        "cssVar": "--red under [data-copy='merchant']"
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Graphite Ground",
+        "canonical": "oklch(24.6% 0.007 248)",
+        "tonalRamp": [
+          "oklch(15% 0.007 248)",
+          "oklch(25% 0.007 248)",
+          "oklch(35% 0.007 248)",
+          "oklch(45% 0.007 248)",
+          "oklch(55% 0.007 248)",
+          "oklch(68% 0.007 248)",
+          "oklch(82% 0.007 248)",
+          "oklch(95% 0.007 248)"
+        ]
+      },
+      "ground-raised": {
+        "role": "neutral",
+        "displayName": "Raised Graphite",
+        "canonical": "oklch(30.2% 0.008 240)",
+        "tonalRamp": [
+          "oklch(15% 0.008 240)",
+          "oklch(25% 0.008 240)",
+          "oklch(35% 0.008 240)",
+          "oklch(45% 0.008 240)",
+          "oklch(55% 0.008 240)",
+          "oklch(68% 0.008 240)",
+          "oklch(82% 0.008 240)",
+          "oklch(95% 0.008 240)"
+        ]
+      },
+      "key": {
+        "role": "neutral",
+        "displayName": "Key Grey",
+        "canonical": "oklch(36.4% 0.010 242)",
+        "tonalRamp": [
+          "oklch(15% 0.010 242)",
+          "oklch(25% 0.010 242)",
+          "oklch(35% 0.010 242)",
+          "oklch(45% 0.010 242)",
+          "oklch(55% 0.010 242)",
+          "oklch(68% 0.010 242)",
+          "oklch(82% 0.010 242)",
+          "oklch(95% 0.010 242)"
+        ]
+      },
+      "on-ground": {
+        "role": "neutral",
+        "displayName": "Terminal Text",
+        "canonical": "oklch(84.6% 0.009 145)",
+        "tonalRamp": [
+          "oklch(15% 0.009 145)",
+          "oklch(25% 0.009 145)",
+          "oklch(35% 0.009 145)",
+          "oklch(45% 0.009 145)",
+          "oklch(55% 0.009 145)",
+          "oklch(68% 0.009 145)",
+          "oklch(82% 0.009 145)",
+          "oklch(95% 0.009 145)"
+        ]
+      },
+      "on-ground-dim": {
+        "role": "neutral",
+        "displayName": "Dim Terminal Text",
+        "canonical": "oklch(70.2% 0.011 155)",
+        "tonalRamp": [
+          "oklch(15% 0.011 155)",
+          "oklch(25% 0.011 155)",
+          "oklch(35% 0.011 155)",
+          "oklch(45% 0.011 155)",
+          "oklch(55% 0.011 155)",
+          "oklch(68% 0.011 155)",
+          "oklch(82% 0.011 155)",
+          "oklch(95% 0.011 155)"
+        ]
+      },
+      "slot-black": {
+        "role": "neutral",
+        "displayName": "Slot Black",
+        "canonical": "oklch(15.4% 0.003 248)",
+        "tonalRamp": [
+          "oklch(15% 0.003 248)",
+          "oklch(25% 0.003 248)",
+          "oklch(35% 0.003 248)",
+          "oklch(45% 0.003 248)",
+          "oklch(55% 0.003 248)",
+          "oklch(68% 0.003 248)",
+          "oklch(82% 0.003 248)",
+          "oklch(95% 0.003 248)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Stacked name in the merchant header; same voice for the TOTAL figure (16cqi, red) and 404."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Capture heading on the stub, in red."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Reverse-printed section bands; double-width bold uppercase for names and labels."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All running text on the receipt."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Narrow uppercase secondary lines in full ink: dates, places, tags, line numbers."
+      },
+      "terminal": {
+        "displayName": "Terminal",
+        "purpose": "Slot bar links and keys."
+      }
+    },
+    "shadows": [
+      {
+        "name": "receipt-on-counter",
+        "value": "0 22px 40px -8px rgb(0 0 0 / 0.55), 0 2px 6px rgb(0 0 0 / 0.35)",
+        "purpose": "The main paper strip (and the 404 slip, single-layer)."
+      },
+      {
+        "name": "stub-on-counter",
+        "value": "0 18px 30px -6px rgb(0 0 0 / 0.55), 0 2px 5px rgb(0 0 0 / 0.3)",
+        "purpose": "The torn contact stub."
+      },
+      {
+        "name": "slot-bar",
+        "value": "0 6px 14px rgb(0 0 0 / 0.35)",
+        "purpose": "Sticky printer slot bar over the counter."
+      },
+      {
+        "name": "key",
+        "value": "0 3px 8px rgb(0 0 0 / 0.35)",
+        "purpose": "Every terminal key; unchanged on press."
+      }
+    ],
+    "motion": [
+      {
+        "name": "feed",
+        "value": "translateY(calc(-14 * 1lh)) steps(16, jump-none) to translateY(1lh) at 86%, then cubic-bezier(0.16, 1, 0.3, 1) to none; 1.25s both",
+        "purpose": "Receipt feeds out of the slot in whole-line steps with one overshoot. Off under reduced motion and in print."
+      },
+      {
+        "name": "stub-drop",
+        "value": "translateY(-0.9rem) rotate(-6deg) to rotate(-2.5deg); 0.5s, 1.2s delay, cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Stub settles onto the counter after the feed, lg and up only."
+      },
+      {
+        "name": "paper-swap",
+        "value": "background-color 0.25s steps(3, end)",
+        "purpose": "Stock change on the paper toggle."
+      },
+      {
+        "name": "key-press",
+        "value": "translateY(2px), 100ms",
+        "purpose": "Terminal key press, with border change."
+      },
+      {
+        "name": "ease-settle",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Settle curve for feed overshoot and stub drop."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "frame-max",
+        "value": "1440px"
+      }
+    ],
+    "dithers": [
+      {
+        "name": "dither-50",
+        "value": "radial-gradient(circle at 1px 1px, ink 0.85px, transparent 1.05px) / 3px 3px",
+        "purpose": "50% grey on paper: finished chart bars, dotted rule."
+      },
+      {
+        "name": "dither-25",
+        "value": "radial-gradient(circle at 1px 1px, ink 0.85px, transparent 1.05px) / 4px 4px",
+        "purpose": "Lighter grey on paper."
+      }
+    ],
+    "paperStocks": {
+      "selector": "html[data-copy]",
+      "customer": {
+        "paper": "#eef1ee",
+        "red": "#c8102e"
+      },
+      "merchant": {
+        "paper": "#f2d86a",
+        "red": "#a30c24"
+      },
+      "persistence": "localStorage 'copy', applied pre-paint by inline head script",
+      "print": "--paper: #fff"
+    }
+  },
+  "components": [
+    {
+      "name": "Terminal Key",
+      "kind": "button",
+      "refersTo": "terminal-key",
+      "description": "Slot-bar control: a key cap on the graphite terminal that presses 2px down.",
+      "html": "<button class=\"ds-key\">Print as CV</button>",
+      "css": ".ds-key { display:inline-flex; align-items:center; gap:8px; height:40px; padding:0 14px; border-radius:5px; border:1px solid rgb(255 255 255 / 0.1); background:var(--color-key, #3a3f43); color:var(--color-on-ground, #c9cec9); font-size:13px; font-family: var(--font-mono, 'Martian Mono', ui-monospace, monospace); box-shadow:0 3px 8px rgb(0 0 0 / 0.35); transition:transform 100ms; cursor:pointer; } .ds-key:hover { color:#fff; } .ds-key:active { transform:translateY(2px); border-color:rgb(255 255 255 / 0.3); } .ds-key:focus-visible { outline:2px solid var(--red, #c8102e); outline-offset:3px; }"
+    },
+    {
+      "name": "Primary Key",
+      "kind": "button",
+      "refersTo": "terminal-key-primary",
+      "description": "The one paper-coloured key on the terminal: Email Dardan.",
+      "html": "<a class=\"ds-key-primary\" href=\"#\">Email Dardan</a>",
+      "css": ".ds-key-primary { display:inline-flex; align-items:center; height:40px; padding:0 16px; border-radius:5px; border:1px solid transparent; background:var(--paper, #eef1ee); color:var(--color-ink, #1d1b22); font-size:13px; font-weight:700; font-family: var(--font-mono, 'Martian Mono', ui-monospace, monospace); text-decoration:none; box-shadow:0 3px 8px rgb(0 0 0 / 0.35); transition:transform 150ms; } .ds-key-primary:active { transform:translateY(2px); border-color:var(--color-ink, #1d1b22); } .ds-key-primary:focus-visible { outline:2px solid var(--red, #c8102e); outline-offset:3px; }"
+    },
+    {
+      "name": "Paper Toggle",
+      "kind": "button",
+      "refersTo": "terminal-key",
+      "description": "Swaps customer (white) and merchant (yellow) paper stock; aria-pressed.",
+      "html": "<button class=\"ds-key ds-toggle\" aria-pressed=\"false\"><span class=\"ds-swatch\"></span>Merchant copy</button>",
+      "css": ".ds-toggle { display:inline-flex; align-items:center; gap:8px; height:40px; padding:0 14px; border-radius:5px; border:1px solid rgb(255 255 255 / 0.1); background:#3a3f43; color:#c9cec9; font-size:13px; font-family: var(--font-mono, 'Martian Mono', ui-monospace, monospace); box-shadow:0 3px 8px rgb(0 0 0 / 0.35); cursor:pointer; } .ds-toggle:hover { color:#fff; } .ds-toggle:active { transform:translateY(2px); border-color:rgb(255 255 255 / 0.3); } .ds-swatch { width:12px; height:12px; border-radius:2px; border:1px solid rgb(255 255 255 / 0.3); background:#eef1ee; } .ds-toggle[aria-pressed=true] .ds-swatch { background:#f2d86a; }"
+    },
+    {
+      "name": "Slot Navigation",
+      "kind": "nav",
+      "refersTo": "nav-key",
+      "description": "Section keys on the slot bar; never on paper.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Items</a><a href=\"#\">Stack</a><a href=\"#\">Total</a></nav>",
+      "css": ".ds-nav { display:flex; gap:4px; background:var(--color-ground-raised, #2b2f32); padding:12px; font-family: var(--font-mono, 'Martian Mono', ui-monospace, monospace); } .ds-nav a { padding:8px 10px; border-radius:4px; font-size:13px; color:var(--color-on-ground-dim, #9aa19c); text-decoration:none; } .ds-nav a:hover { background:var(--color-key, #3a3f43); color:#fff; } .ds-nav a:focus-visible { outline:2px solid var(--red, #c8102e); outline-offset:3px; }"
+    },
+    {
+      "name": "Band",
+      "kind": "custom",
+      "refersTo": "band",
+      "description": "Section heading printed in reverse: paper type on an ink bar.",
+      "html": "<div class=\"ds-paper\"><h2 class=\"ds-band\">Line items</h2></div>",
+      "css": ".ds-paper { background:var(--paper, #eef1ee); color:var(--color-ink, #1d1b22); padding:20px; font-family: var(--font-mono, 'Martian Mono', ui-monospace, monospace); font-size:14px; line-height:1.6; } .ds-band { margin:0; background:var(--color-ink, #1d1b22); color:var(--paper, #eef1ee); padding:6px 12px; font-size:0.95em; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; font-stretch:112.5%; font-variation-settings:'wdth' 112.5; }"
+    },
+    {
+      "name": "Leader Line",
+      "kind": "custom",
+      "description": "Label, dotted ink leader, right-aligned tabular value.",
+      "html": "<div class=\"ds-paper2\"><div class=\"ds-leader\"><span>Ref</span><span class=\"ds-dots\"></span><span class=\"ds-val\">LOCAL</span></div><div class=\"ds-leader\"><span>Roles</span><span class=\"ds-dots\"></span><span class=\"ds-val\">6</span></div></div>",
+      "css": ".ds-paper2 { background:var(--paper, #eef1ee); color:var(--color-ink, #1d1b22); padding:20px; font-family: var(--font-mono, 'Martian Mono', ui-monospace, monospace); font-size:14px; line-height:1.6; text-transform:uppercase; } .ds-leader { display:flex; align-items:baseline; gap:8px; } .ds-dots { flex:1; min-width:16px; margin-bottom:0.3em; border-bottom:1.5px dotted currentColor; } .ds-val { font-variant-numeric:tabular-nums; white-space:nowrap; }"
+    },
+    {
+      "name": "Stamp",
+      "kind": "chip",
+      "description": "Printed status mark: ink CAPTURED for finished roles, red AUTHORIZED for the current one.",
+      "html": "<div class=\"ds-paper3\"><span class=\"ds-stamp\">Captured</span> <span class=\"ds-stamp ds-stamp-red\">Authorized · in progress</span></div>",
+      "css": ".ds-paper3 { background:var(--paper, #eef1ee); color:var(--color-ink, #1d1b22); padding:20px; font-family: var(--font-mono, 'Martian Mono', ui-monospace, monospace); font-size:14px; display:flex; gap:16px; } .ds-stamp { display:inline-block; border:2px solid currentColor; padding:0.1em 0.55em 0.05em; letter-spacing:0.14em; font-weight:700; font-size:0.8em; text-transform:uppercase; transform:rotate(-2.5deg); } .ds-stamp-red { color:var(--red, #c8102e); }"
+    },
+    {
+      "name": "Paper Button",
+      "kind": "button",
+      "refersTo": "paper-button",
+      "description": "Square ink block on paper with an SVG arrow; hover re-inks red.",
+      "html": "<div class=\"ds-paper4\"><a class=\"ds-pbtn\" href=\"#\">Email Dardan<svg viewBox=\"0 0 16 16\" width=\"13\" height=\"13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\"><path d=\"M4.5 11.5 11 5M5.5 4.5H11.5V10.5\"/></svg></a></div>",
+      "css": ".ds-paper4 { background:var(--paper, #eef1ee); padding:20px; font-family: var(--font-mono, 'Martian Mono', ui-monospace, monospace); font-size:14px; } .ds-pbtn { display:flex; align-items:center; justify-content:space-between; background:var(--color-ink, #1d1b22); color:var(--paper, #eef1ee); padding:12px 16px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; font-stretch:112.5%; font-variation-settings:'wdth' 112.5; text-decoration:none; transition:background-color 150ms; } .ds-pbtn:hover { background:var(--red, #c8102e); } .ds-pbtn:focus-visible { outline:2px solid var(--red, #c8102e); outline-offset:3px; }"
+    },
+    {
+      "name": "Authorized Bar",
+      "kind": "custom",
+      "refersTo": "authorized-bar",
+      "description": "The red reverse-printed transaction mark.",
+      "html": "<div class=\"ds-paper5\"><p class=\"ds-auth\">Authorized</p></div>",
+      "css": ".ds-paper5 { background:var(--paper, #eef1ee); padding:20px; font-family: var(--font-mono, 'Martian Mono', ui-monospace, monospace); font-size:14px; text-align:center; } .ds-auth { margin:0; background:var(--red, #c8102e); color:var(--paper, #eef1ee); padding:8px 0; font-size:1.4em; font-weight:700; text-transform:uppercase; letter-spacing:0.18em; font-stretch:112.5%; font-variation-settings:'wdth' 112.5; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Till Roll",
+    "overview": "The whole page is one continuous strip of thermal paper feeding out of a graphite printer. Everything on the paper is printed, not rendered: one heat-black ink, one second-colour red, dot-matrix display lines, a monospace body, dot leaders, dashed rules, reverse-printed bands, rubber stamps and a serrated tear. Off the paper is the terminal: a flat graphite ground with a raised slot bar whose controls are physical keys. The two worlds never blend; the paper carries content, the terminal carries controls.\n\nDensity is a till's density: narrow column (max 680px), small type at 1.6 line height, information lined up with leaders like prices. Hierarchy comes from the printer's own means, never from colour tints: double-width (`wdth` 112.5) for emphasis, narrow (`wdth` 87.5) for secondary rank, reverse bands for sections, double-height Doto for the few display lines. State is a printed mark (CAPTURED, AUTHORIZED stamps), not a hue change.\n\nThere are two paper stocks, selected by `data-copy` on `<html>`: the customer copy (cool thermal white) and the merchant copy (yellow). The red re-inks per stock so stamps keep contrast. In print the receipt drops its paper and becomes a plain white CV.",
+    "keyCharacteristics": [
+      "One continuous paper strip governs layout; the contact stub is a torn piece lying beside it on the counter.",
+      "Two-colour print only: ink plus red. Greys exist only as ordered dot dithers.",
+      "Width axis, not colour, ranks text on paper.",
+      "Whole-line stepped feed on load, one overshoot, then still.",
+      "Terminal controls are soft-shadowed keys that press down; paper elements are flat."
+    ],
+    "rules": [
+      {
+        "name": "The Two-Ink Rule",
+        "body": "Paper carries ink and red, nothing else. No tints, opacities or flat greys on paper; a grey is an ordered dither of ink dots (`.dither-50` 3px pitch, `.dither-25` 4px pitch).",
+        "section": "colors"
+      },
+      {
+        "name": "The Terminal Greys Rule",
+        "body": "ground-raised, key, on-ground and on-ground-dim belong to the graphite terminal. They never appear on paper.",
+        "section": "colors"
+      },
+      {
+        "name": "The Re-ink Rule",
+        "body": "Red is always `var(--red)`, never a literal, so it follows the paper stock.",
+        "section": "colors"
+      },
+      {
+        "name": "The Width Axis Rule",
+        "body": "Emphasis is double-width (`.wide`, `wdth` 112.5) plus bold; secondary rank is narrow (`.narrow`, `wdth` 87.5) plus smaller size and uppercase tracking. Never drop a secondary line to grey.",
+        "section": "typography"
+      },
+      {
+        "name": "The Double-Height Rule",
+        "body": "Doto is reserved for single short words or figures: the name, the total, Capture, 404. Never for sentences.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Any number that lines up (durations, dates, refs, years) uses `tabular-nums`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Print Rule",
+        "body": "Nothing printed on paper has a shadow, gradient or bevel. Depth on paper is only the sheet itself.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Key Press Rule",
+        "body": "A key presses by moving down 2px and strengthening its border; its shadow does not change.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** print every paper glyph in full ink or `var(--red)`; rank secondary lines with `.narrow`, smaller size and uppercase tracking.",
+      "**Do** make greys on paper with `.dither-50` / `.dither-25`.",
+      "**Do** spend red only on authorization, the current role, the total, the Capture heading and interaction states (hover, focus ring, caret).",
+      "**Do** line up label/value pairs with dotted leaders and `tabular-nums`.",
+      "**Do** keep controls on the terminal as keys (40px, 5px radius, soft shadow, 2px press).",
+      "**Do** keep every new paper surface square-cornered with a serrated tear where it was torn.",
+      "**Do** check any new red against both stocks; the yellow stock needs red-merchant for 4.5:1.",
+      "**Do** give every new section a print rule: it must read as a plain CV."
+    ],
+    "donts": [
+      "**Don't** put flat greys, tints, opacity or gradients on paper.",
+      "**Don't** use the terminal greys (ground-raised, key, on-ground, on-ground-dim) on paper.",
+      "**Don't** give printed elements shadows, bevels or hard offset shadows; keys get soft shadows only.",
+      "**Don't** set sentences in Doto.",
+      "**Don't** put navigation or controls on the receipt itself.",
+      "**Don't** publish a phone number or postal address anywhere; email and LinkedIn are the only contact channels.",
+      "**Don't** add motion that ignores `prefers-reduced-motion` or runs in print."
+    ]
+  }
+}

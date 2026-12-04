@@ -1,84 +1,226 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --color-accent: #a78bfa;
-  --color-accent-2: #22d3ee;
+  --font-mono: var(--font-martian), ui-monospace, monospace;
+  --font-dot: var(--font-doto), var(--font-martian), monospace;
+
+  --color-ground: #1e2124;
+  --color-ground-raised: #2b2f32;
+  --color-key: #3a3f43;
+  --color-on-ground: #c9cec9;
+  --color-on-ground-dim: #9aa19c;
+  --color-ink: #1d1b22;
+  --color-red: var(--red);
 }
 
+/* Paper stock. Customer copy is white thermal paper, merchant copy is yellow. */
 :root {
+  --paper: #eef1ee;
+  --red: #c8102e;
   color-scheme: dark;
+}
+/* Red prints deeper on yellow stock so small stamps keep 4.5:1 */
+:root[data-copy='merchant'] {
+  --paper: #f2d86a;
+  --red: #a30c24;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 5.5rem;
+  scrollbar-color: #4a4f53 var(--color-ground);
+  text-underline-offset: 0.22em;
 }
 
 body {
-  background: #09090b;
-  color: #e4e4e7;
+  background: var(--color-ground);
+  color: var(--color-on-ground);
+  font-family: var(--font-mono);
   -webkit-font-smoothing: antialiased;
-}
-
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
-  border-radius: 6px;
+  caret-color: var(--color-red);
 }
 
 ::selection {
-  background: rgb(167 139 250 / 0.35);
-  color: #fff;
+  background: var(--color-ink);
+  color: var(--paper);
 }
 
-/* Faint grid behind the hero, fading out downwards */
-.bg-grid {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
-.text-gradient {
-  background: linear-gradient(110deg, #fff 20%, var(--color-accent) 55%, var(--color-accent-2) 90%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* ---------- Paper ---------- */
+
+.paper {
+  background-color: var(--paper);
+  color: var(--color-ink);
+  transition: background-color 0.25s steps(3, end);
+}
+.paper ::selection {
+  background: var(--color-ink);
+  color: var(--paper);
 }
 
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
+/* Serrated tear along the bottom (receipt) or top (stub) */
+.tear-bottom {
+  --tooth: 14px;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
+    conic-gradient(from -45deg at bottom, #000 90deg, #0000 0) bottom / calc(var(--tooth) * 2) var(--tooth) repeat-x;
+}
+.tear-top {
+  --tooth: 12px;
+  mask:
+    linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--tooth)) no-repeat,
+    conic-gradient(from 135deg at top, #000 90deg, #0000 0) top / calc(var(--tooth) * 2) var(--tooth) repeat-x;
+}
+
+/* Ordered dither: greys are dots of ink, never a blend */
+.dither-50 {
+  background-image: radial-gradient(circle at 1px 1px, var(--color-ink) 0.85px, transparent 1.05px);
+  background-size: 3px 3px;
+}
+.dither-25 {
+  background-image: radial-gradient(circle at 1px 1px, var(--color-ink) 0.85px, transparent 1.05px);
+  background-size: 4px 4px;
+}
+
+/* Double-width print: the printer's own emphasis */
+.wide {
+  font-stretch: 112.5%;
+  font-variation-settings: 'wdth' 112.5;
+}
+.narrow {
+  font-stretch: 87.5%;
+  font-variation-settings: 'wdth' 87.5;
+}
+
+/* Rubber stamp on the receipt */
+.stamp {
+  display: inline-block;
+  border: 2px solid currentColor;
+  padding: 0.1em 0.55em 0.05em;
+  letter-spacing: 0.14em;
+  transform: rotate(-2.5deg);
+  font-weight: 700;
+}
+
+/* ---------- The feed ---------- */
+
+/* The strip feeds out of the slot in whole-line steps, overshoots one step, settles. */
+@keyframes feed {
+  0% {
+    transform: translateY(calc(-14 * 1lh));
+    animation-timing-function: steps(16, jump-none);
   }
-  to {
-    opacity: 1;
+  86% {
+    transform: translateY(1lh);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  100% {
     transform: none;
   }
 }
-
-.animate-in {
-  animation: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+.feed {
+  animation: feed 1.25s both;
 }
 
-/* Sections fade in as they scroll into view, where supported */
-@supports (animation-timeline: view()) {
-  .reveal {
-    animation: fade-up linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 35%;
+/* The stub settles onto the counter once the receipt has fed out */
+@keyframes stub-drop {
+  from {
+    transform: translateY(-0.9rem) rotate(-6deg);
+  }
+  to {
+    transform: rotate(-2.5deg);
+  }
+}
+
+@media (min-width: 64rem) {
+  .stub-drop {
+    animation: stub-drop 0.5s 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .stub-drop {
+    animation: none;
+  }
   html {
     scroll-behavior: auto;
   }
-  .animate-in,
-  .reveal {
+  .feed {
     animation: none;
   }
+  .paper {
+    transition: none;
+  }
+}
+
+/* ---------- Print: the receipt becomes a CV ---------- */
+
+@media print {
+  @page {
+    margin: 14mm 16mm;
+  }
+  :root,
+  :root[data-copy='merchant'] {
+    --paper: #fff;
+    color-scheme: light;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #000;
+    font-size: 9.5pt;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .feed {
+    animation: none !important;
+  }
+  .print-flat {
+    box-shadow: none !important;
+    mask: none !important;
+    transform: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    width: auto !important;
+    position: static !important;
+  }
+  .avoid-break {
+    break-inside: avoid;
+  }
+  a[data-print-url]::after {
+    content: ' (' attr(data-print-url) ')';
+    font-weight: 400;
+  }
+}
+
+/* ---------- Page frame: receipt column + counter ---------- */
+
+.frame {
+  margin-inline: auto;
+  max-width: 1440px;
+  padding-inline: 12px;
+}
+@media (min-width: 640px) {
+  .frame {
+    padding-inline: 20px;
+  }
+}
+@media (min-width: 1024px) {
+  .frame {
+    padding-inline: clamp(24px, 8vw, 140px) 24px;
+    column-gap: clamp(36px, 6vw, 110px);
+  }
+}
+
+/* The copy label at the foot of the receipt follows the paper stock */
+:root[data-copy='merchant'] .copy-customer,
+:root:not([data-copy='merchant']) .copy-merchant {
+  display: none;
 }

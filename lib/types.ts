@@ -1,43 +1,42 @@
-import type { SanityImageSource } from '@sanity/image-url'
-
 export type Social = { label: string; url: string }
+export type StackGroup = { label: string; items?: string[] }
+export type School = { school: string; course?: string; place?: string; years?: string }
 
 export type Profile = {
   name: string
   role?: string
-  headline?: string
-  intro?: string
-  about?: string
+  focus?: string
   location?: string
-  available?: boolean
-  availabilityText?: string
+  intro?: string
   email?: string
-  avatar?: SanityImageSource & { asset?: unknown }
   socials?: Social[]
-  skills?: string[]
+  stack?: StackGroup[]
+  education?: School[]
+  notes?: string[]
+  certifications?: string[]
 }
 
 export type Project = {
   _id: string
   title: string
   summary?: string
-  image?: SanityImageSource & { asset?: unknown }
   tags?: string[]
   liveUrl?: string
   repoUrl?: string
-  year?: number
-  featured?: boolean
+  years?: string
 }
 
 export type Experience = {
   _id: string
-  role: string
   company: string
+  via?: string
+  role: string
   url?: string
   location?: string
   startDate: string
   endDate?: string
   summary?: string
+  highlights?: string[]
 }
 
 export type Portfolio = { profile: Profile; projects: Project[]; experience: Experience[] }
