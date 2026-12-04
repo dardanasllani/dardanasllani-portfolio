@@ -1,24 +1,19 @@
-import { Metadata } from 'next';
-import Button from '@/components/shared/button';
-
-export const metadata: Metadata = {
-  title: 'Not Found',
-};
+import Link from 'next/link'
 
 export default function NotFound() {
   return (
-    <div className='my-20 flex flex-col items-center text-center text-black'>
-      <h1 className='text-3xl md:text-4xl'>
-        Page Not Found
-      </h1>
-      <Button
-        href='/'
-        variant="default"
-        size="default"
-        className="mt-6"
-      >
-        Back To Home
-      </Button>
-    </div>
-  );
+    <main className="grid min-h-dvh place-items-center px-6 text-center">
+      <div>
+        <p className="font-mono text-sm text-accent">404</p>
+        <h1 className="mt-3 text-4xl font-semibold tracking-tight text-white">Page not found</h1>
+        <p className="mt-3 text-zinc-400">This page doesn&apos;t exist (anymore).</p>
+        <Link
+          href="/"
+          className="mt-8 inline-flex rounded-full bg-white px-5 py-2.5 text-sm font-medium text-zinc-950 transition hover:bg-zinc-200"
+        >
+          Back home
+        </Link>
+      </div>
+    </main>
+  )
 }
