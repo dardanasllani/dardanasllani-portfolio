@@ -1,18 +1,18 @@
 import { portfolio } from '@/lib/content'
-import { Slot } from '@/components/receipt/slot'
-import { Receipt } from '@/components/receipt/receipt'
-import { Stub } from '@/components/receipt/stub'
-import { PaperBody } from '@/components/receipt/body'
+import { SiteHeader } from '@/components/site/header'
+import { SitePage } from '@/components/site/sections'
+import { ScannerLayer } from '@/components/scanner/scanner-layer'
 
+// The page is static HTML from lib/content.ts and reads fully without JS.
+// ScannerLayer adds the lens on top once WebGL2 is confirmed.
 export default function HomePage() {
   return (
     <>
-      <Slot email={portfolio.profile.email} />
-      <main id="content" className="frame grid pb-24 lg:grid-cols-[minmax(0,680px)_1fr] print:block print:p-0">
-        <Receipt {...portfolio} />
-        <Stub profile={portfolio.profile} />
+      <SiteHeader profile={portfolio.profile} />
+      <main id="surface" tabIndex={-1}>
+        <SitePage data={portfolio} />
       </main>
-      <PaperBody />
+      <ScannerLayer stack={portfolio.profile.stack ?? []} />
     </>
   )
 }

@@ -1,7 +1,8 @@
 # dardanasllani.com
 
-Personal portfolio. Next.js (App Router) + Tailwind, hosted on Netlify. The page is a static
-thermal receipt; see `DESIGN.md` for the design system.
+Personal portfolio. Next.js (App Router) + three.js, hosted on Netlify. The page is a
+static CV with a scanner lens that X-rays the machinery behind each section; see `DESIGN.md` for
+the design system. Content lives in `lib/content.ts`.
 
 ## Local development
 

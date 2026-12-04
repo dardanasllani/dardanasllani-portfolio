@@ -1,261 +1,264 @@
 ---
 name: Dardan Asllani
-description: A senior engineer's career printed as one two-colour thermal till receipt, feeding out of a graphite printer slot.
+description: A calm finished document; a scanner lens shows the working machinery inside each section in baggage-scanner false colour.
 colors:
-  paper: "#eef1ee"
-  paper-merchant: "#f2d86a"
-  ink: "#1d1b22"
-  red: "#c8102e"
-  red-merchant: "#a30c24"
-  ground: "#1e2124"
-  ground-raised: "#2b2f32"
-  key: "#3a3f43"
-  on-ground: "#c9cec9"
-  on-ground-dim: "#9aa19c"
-  slot-black: "#0b0c0d"
+  paper: "#edf1f3"
+  ink: "#1a1f23"
+  ink-2: "#434c53"
+  ink-3: "#59636b"
+  rule: "#c9d1d6"
+  rule-2: "#dae0e4"
+  scanner-blue: "#2c59a6"
+  xray-ground: "#f7f9fa"
+  xray-light: "#f0a24f"
+  xray-mixed: "#6aa350"
+  xray-dense: "#3a67b8"
+  xray-signal: "#e0801f"
+  xray-text: "#8f3f08"
+  xray-display: "#d36a12"
+  xray-note: "#183c7c"
 typography:
   display:
-    fontFamily: "Doto, Martian Mono, monospace"
-    fontSize: "19.5cqi"
-    fontWeight: 900
-    lineHeight: 0.86
-    letterSpacing: "-0.02em"
+    fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(3.6rem, 12.2vw, 13.2rem)"
+    fontWeight: 640
+    lineHeight: 0.84
+    letterSpacing: "-0.032em"
+    fontVariation: '"wdth" 72'
   headline:
-    fontFamily: "Doto, Martian Mono, monospace"
-    fontSize: "44px"
-    fontWeight: 900
-    lineHeight: 1
+    fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(2.4rem, 5vw, 4.6rem)"
+    fontWeight: 620
+    lineHeight: 0.95
+    letterSpacing: "-0.025em"
+    fontVariation: '"wdth" 74'
   title:
-    fontFamily: "Martian Mono, ui-monospace, monospace"
-    fontSize: "0.95em"
-    fontWeight: 700
-    lineHeight: 1.6
-    letterSpacing: "0.08em"
-    fontVariation: "'wdth' 112.5"
+    fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(2.1rem, 3.9vw, 3.7rem)"
+    fontWeight: 620
+    lineHeight: 1
+    letterSpacing: "-0.022em"
+    fontVariation: '"wdth" 80'
+  lede:
+    fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(1.15rem, 0.6vw + 0.95rem, 1.45rem)"
+    fontWeight: 560
+    lineHeight: 1.32
+    letterSpacing: "-0.005em"
+    fontVariation: '"wdth" 90'
   body:
-    fontFamily: "Martian Mono, ui-monospace, monospace"
-    fontSize: "clamp(12.5px, 0.3vw + 11.4px, 15px)"
+    fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(16px, 0.28vw + 14.8px, 18px)"
     fontWeight: 400
-    lineHeight: 1.6
+    lineHeight: 1.55
+    fontVariation: '"wdth" 100'
   label:
-    fontFamily: "Martian Mono, ui-monospace, monospace"
-    fontSize: "0.85em"
-    fontWeight: 400
-    lineHeight: 1.6
+    fontFamily: "Martian Mono, ui-monospace, SF Mono, Menlo, monospace"
+    fontSize: "11px"
+    fontWeight: 500
+    lineHeight: 1
     letterSpacing: "0.04em"
-    fontVariation: "'wdth' 87.5"
-  terminal:
-    fontFamily: "Martian Mono, ui-monospace, monospace"
-    fontSize: "13px"
-    fontWeight: 400
-    lineHeight: 1.4
+    fontVariation: '"wdth" 88'
 rounded:
-  none: "0px"
-  swatch: "2px"
-  slit: "3px"
-  nav-key: "4px"
-  key: "5px"
+  tag: "2px"
+  readout: "3px"
+  control: "4px"
+  lens: "50%"
 spacing:
-  frame-sm: "12px"
-  frame-md: "20px"
-  rule: "20px"
-  band-top: "40px"
-  receipt-x: "20px"
-  receipt-x-wide: "36px"
-  tooth: "14px"
+  pad: "clamp(22px, 5.4vw, 84px)"
+  gutter: "clamp(16px, 2vw, 28px)"
+  belt: "12px"
+  belt-narrow: "7px"
 components:
-  terminal-key:
-    backgroundColor: "{colors.key}"
-    textColor: "{colors.on-ground}"
-    rounded: "{rounded.key}"
-    height: "40px"
-    padding: "0 14px"
-  terminal-key-primary:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.key}"
-    height: "40px"
-    padding: "0 16px"
-  nav-key:
-    textColor: "{colors.on-ground-dim}"
-    rounded: "{rounded.nav-key}"
-    padding: "8px 10px"
-  nav-key-hover:
-    backgroundColor: "{colors.key}"
+  button-primary:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.control}"
+    padding: "15px 22px 15px 20px"
+  button-primary-hover:
+    backgroundColor: "{colors.scanner-blue}"
     textColor: "#ffffff"
-  band:
+  button-small:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.paper}"
-    typography: "{typography.title}"
-    rounded: "{rounded.none}"
-    padding: "6px 12px"
-  authorized-bar:
-    backgroundColor: "{colors.red}"
-    textColor: "{colors.paper}"
-    rounded: "{rounded.none}"
-    padding: "8px 0"
-  paper-button:
+    rounded: "{rounded.control}"
+    padding: "9px 14px"
+  scan-toggle:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink-2}"
+    typography: "{typography.label}"
+    rounded: "{rounded.control}"
+    padding: "8px 10px 8px 8px"
+  scan-toggle-pressed:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.paper}"
-    rounded: "{rounded.none}"
-    padding: "12px 16px"
-  paper-button-hover:
-    backgroundColor: "{colors.red}"
+  inside-tag:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink-2}"
+    typography: "{typography.label}"
+    rounded: "{rounded.tag}"
+    padding: "3px 5px 2px"
+  inside-tag-xray:
+    backgroundColor: "{colors.scanner-blue}"
+    textColor: "#ffffff"
+  readout:
+    backgroundColor: "{colors.xray-ground}"
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.readout}"
+    padding: "6px 9px 6px 8px"
 ---
 
 # Design System: Dardan Asllani
 
 ## Overview
 
-**Creative North Star: "The Till Roll"**
+**Creative North Star: "The Scanner"**
 
-The whole page is one continuous strip of thermal paper feeding out of a graphite printer. Everything on the paper is printed, not rendered: one heat-black ink, one second-colour red, dot-matrix display lines, a monospace body, dot leaders, dashed rules, reverse-printed bands, rubber stamps and a serrated tear. Off the paper is the terminal: a flat graphite ground with a raised slot bar whose controls are physical keys. The two worlds never blend; the paper carries content, the terminal carries controls.
+The page is a calm, finished document: graphite type on the cool white of a scanner monitor, hairline rules, plain dark buttons, nothing decorative on the surface. The work it describes is invisible by nature, so the world adds one instrument: a scanner lens that shows the same page as an X-ray, with a procedural machine behind each section that depicts what that section says. The surface is the claim; the lens is the evidence.
 
-Density is a till's density: narrow column (max 680px), small type at 1.6 line height, information lined up with leaders like prices. Hierarchy comes from the printer's own means, never from colour tints: double-width (`wdth` 112.5) for emphasis, narrow (`wdth` 87.5) for secondary rank, reverse bands for sections, double-height Doto for the few display lines. State is a printed mark (CAPTURED, AUTHORIZED stamps), not a hue change.
+The two layers never compete. The surface carries every word and every action and reads completely without JavaScript, WebGL or motion. The X-ray layer is a fixed, masked overlay holding an aria-hidden copy of the page and a WebGL canvas; it adds meaning, never content. Density is editorial and roomy: a 12-column grid, a giant condensed name, generous section padding, one reading column of about 64ch.
 
-There are two paper stocks, selected by `data-copy` on `<html>`: the customer copy (cool thermal white) and the merchant copy (yellow). The red re-inks per stock so stamps keep contrast. In print the receipt drops its paper and becomes a plain white CV.
+Rejected by the direction contract: the dark hero with a floating 3D object over a project-card grid, and the plain text CV.
 
 **Key Characteristics:**
-- One continuous paper strip governs layout; the contact stub is a torn piece lying beside it on the counter.
-- Two-colour print only: ink plus red. Greys exist only as ordered dot dithers.
-- Width axis, not colour, ranks text on paper.
-- Whole-line stepped feed on load, one overshoot, then still.
-- Terminal controls are soft-shadowed keys that press down; paper elements are flat.
+- Cool scanner-white ground, graphite ink, hairline rules; flat surface.
+- Archivo across its width axis: condensed for the name and headings, normal for reading.
+- Martian Mono only for scanner readouts and INSIDE tags.
+- Baggage-scanner false colour (orange light, green mixed, blue dense, near-black where material piles up) lives only inside the lens.
+- One machine (or a small set) per section, matched to that section's claim.
+- Conveyor roller marks on both page edges travel with the scroll.
 
 ## Colors
 
-A two-ink thermal print on paper, set on a cool graphite terminal.
+A near-neutral cool-grey surface with one interaction blue, and a saturated false-colour ramp that exists only under the lens.
 
 ### Primary
-- **Heat Ink** (ink): every glyph, rule, leader, band and solid chart bar on paper. All paper text prints in full ink, including secondary lines. 15:1 on customer paper, 12:1 on merchant paper.
+- **Graphite Ink** (ink): all surface text, the primary button fill, the pressed Full scan toggle, the skip link.
 
 ### Secondary
-- **Authorization Red** (red, customer stock; red-merchant on yellow stock): the second print colour. Used only for authorization and money moments: the AUTHORIZED bar, the in-progress role stamp, the TOTAL figure, the Capture stub heading, link hover, focus ring and caret. Exposed as `--red`, re-inked to red-merchant under `[data-copy='merchant']` (5.6:1 on yellow; the customer red would fall to 4.2:1).
+- **Scanner Blue** (scanner-blue): the single interaction colour on the surface. Focus outline (2px, 3px offset), link underline on hover, primary button hover, contact link hover, text caret. Inside the lens it fills the INSIDE tag.
+
+### Tertiary: the X-ray ramp (lens only)
+- **Light Orange** (xray-light), **Mixed Green** (xray-mixed), **Dense Blue** (xray-dense): the legend chips for the three material classes. The shader blends each through a light, mid and dark stop as absorbed fraction rises, and ends at near-black (about #090d17) where material overlaps.
+- **Scanner White** (xray-ground): the X-ray image's empty ground and the readout panel and paper labels under full-scan copy.
+- **Signal Orange** (xray-signal): the readout's blinking recording dot.
+- **Burnt Orange** (xray-text): every line of body copy inside the lens (6.9:1 on scanner white), with a knock-out halo in scanner white so glyphs sit on top of the machinery.
+- **Scan Orange** (xray-display): the name, section titles, company names and the big contact link inside the lens. Display sizes only (3.4:1).
+- **Note Navy** (xray-note): INSIDE note text inside the lens, so the plain-words notes read as a separate voice.
 
 ### Neutral
-- **Thermal White** (paper): customer copy stock, the default `--paper`. Also the text colour on reverse bands and the primary slot key.
-- **Merchant Yellow** (paper-merchant): alternate stock, swapped in via the paper toggle.
-- **Graphite Ground** (ground): page background, the counter the receipt lies on; also `theme-color`.
-- **Raised Graphite** (ground-raised): the slot bar.
-- **Key Grey** (key): terminal key caps and nav hover.
-- **Terminal Text** (on-ground) and **Dim Terminal Text** (on-ground-dim): labels on the terminal only (8.5:1 and 5.1:1 on the slot bar).
-- **Slot Black** (slot-black): the printer slit and the perforation dots on small screens.
+- **Monitor White** (paper): page ground, scrolled header, belt fill, button text on ink.
+- **Ink 2** (ink-2): secondary text: job and education meta, the location line, contact line, mono labels at rest (7.7:1).
+- **Ink 3** (ink-3): tertiary text: INSIDE notes on the surface, footer, highlight dashes (5.4:1).
+- **Rule** (rule): section rules, control borders, the readout border, belt edges.
+- **Rule 2** (rule-2): lighter rules between rows inside a section (jobs, stack rows, education rows).
 
 ### Named Rules
-**The Two-Ink Rule.** Paper carries ink and red, nothing else. No tints, opacities or flat greys on paper; a grey is an ordered dither of ink dots (`.dither-50` 3px pitch, `.dither-25` 4px pitch).
+**The Lens-Only Ramp Rule.** Orange, green and the X-ray blues appear only inside the lens, its readout and its legend. The surface has graphite, greys and scanner blue, nothing else.
 
-**The Terminal Greys Rule.** ground-raised, key, on-ground and on-ground-dim belong to the graphite terminal. They never appear on paper.
-
-**The Re-ink Rule.** Red is always `var(--red)`, never a literal, so it follows the paper stock.
+**The One Blue Rule.** Scanner blue is the only interaction signal on the surface: focus, hover and caret all use it. No second accent.
 
 ## Typography
 
-**Display Font:** Doto (dot-matrix, weight 900), falling back to Martian Mono
-**Body Font:** Martian Mono (variable `wdth` axis), falling back to ui-monospace
-**Label/Mono Font:** Martian Mono at narrow width
+**Display Font:** Archivo (variable, width axis), with Helvetica Neue, Arial
+**Body Font:** Archivo at full width
+**Label/Mono Font:** Martian Mono (variable, width axis), with ui-monospace, SF Mono, Menlo
 
-**Character:** Doto is the printer's double-height mode, used for a handful of words. Martian Mono is the printer's face for everything else; its width axis stands in for a thermal printer's double-width and condensed modes.
+**Character:** One grotesque stretched across its width axis does all the hierarchy: the narrower the cut, the louder the role. The mono is instrument type, reserved for the scanner's own voice.
 
 ### Hierarchy
-- **Display** (Doto 900, 19.5cqi of the strip, 0.86 line height, -0.02em): the stacked name in the merchant header; fills the strip width. The TOTAL figure uses the same voice at 16cqi in red; 404 uses it at 56px.
-- **Headline** (Doto 900, 44px, 1): the Capture heading on the stub, in red.
-- **Title** (Martian Mono 700, double-width, uppercase, 0.08em tracking): section bands at 0.95em; role/company names at 1.08em; project, school and stack labels at body size.
-- **Body** (Martian Mono 400, clamp(12.5px, 0.3vw + 11.4px, 15px), 1.6): all running text on the receipt. Stub and 404 fix it at 14px.
-- **Label** (Martian Mono 400, narrow, uppercase, 0.85em, 0.04em tracking): dates, locations, tags, line numbers, chart company names, copy label. Still full ink.
-- **Terminal** (Martian Mono 400, 13px): slot bar links and keys.
+- **Display** (640, wdth 72, clamp 3.6 to 13.2rem, 0.84): the name, set huge in one line across the top on desktop, stacked one word per line at 25.5vw on narrow screens. The big "Email Dardan" contact link (clamp 2.6 to 7.8rem, 0.92) and the 404 numeral use the same recipe.
+- **Headline** (620, wdth 74, clamp 2.4 to 4.6rem, 0.95): section titles (Experience, Projects, Stack, Education, Contact).
+- **Title** (620, wdth 80, clamp 2.1 to 3.7rem, 1.0): company and project names. Education school names step down (600, wdth 84, clamp 1.5 to 2.2rem).
+- **Lede** (560, wdth 90, clamp 1.15 to 1.45rem, 1.32): role, focus and place beside the intro; the place line drops to 440 in ink-2. Stack items use a sibling cut (480, wdth 86, clamp 1.15 to 1.6rem) separated by slashes in rule grey.
+- **Body** (400, wdth 100, 16 to 18px fluid, 1.55): reading text, capped at 64ch. Job role 540 wdth 94 at 1.12em; dates use tabular numerals.
+- **Label** (Martian Mono 500, wdth 88, 10.5 to 11px, uppercase, 0.04 to 0.06em): the Full scan toggle, the readout, INSIDE tags, the email address under the contact link (0.95rem, not uppercase).
 
 ### Named Rules
-**The Width Axis Rule.** Emphasis is double-width (`.wide`, `wdth` 112.5) plus bold; secondary rank is narrow (`.narrow`, `wdth` 87.5) plus smaller size and uppercase tracking. Never drop a secondary line to grey.
+**The Width Axis Rule.** Hierarchy comes from width before weight: display 72, headline 74, title 80, school 84, stack 86, lede 90, role 94, body 100. Weights stay in a narrow 540 to 640 band for anything above body.
 
-**The Double-Height Rule.** Doto is reserved for single short words or figures: the name, the total, Capture, 404. Never for sentences.
-
-**The Tabular Rule.** Any number that lines up (durations, dates, refs, years) uses `tabular-nums`.
+**The Instrument Voice Rule.** Martian Mono is the scanner speaking (readouts, INSIDE tags, the Full scan control, the printed email address). It never sets headings or reading copy.
 
 ## Layout
 
-A single frame (`max-width: 1440px`) holds a two-column grid from 1024px: the receipt column (`minmax(0, 680px)`) offset left and the counter column holding the stub. Frame inline padding is 12px, 20px from 640px, and `clamp(24px, 8vw, 140px)` left / 24px right from 1024px with a `clamp(36px, 6vw, 110px)` column gap. The slot bar shares the same grid so the slit sits exactly over the receipt.
+A 12-column grid (gutter clamp 16 to 28px) inside a 1400px max wrap, with page padding clamp 22 to 84px plus half a belt width. The intro runs the name full width, then the lede in columns 1 to 4 and intro copy in 5 to 11. Every content section repeats one pattern: a full-width headline, meta (dates, place, engagement) in columns 1 to 3, content in 4 to 11. Sections are separated by a 1px rule; rows inside a section by a 1px lighter rule. Section heads pad clamp 64 to 120px above; jobs pad clamp 48 to 96px.
 
-The receipt is a container (`container-type: inline-size`) so display type scales to the strip, not the viewport. Inside: 20px side padding (36px from 640px), 40px top, 64px bottom above the tear. Rhythm is set by printed furniture: rules carry 20px above and below, bands 40px above and 20px below, line items 36px apart, projects 28px.
+Fixed chrome: a header bar (Full scan, LinkedIn, Email Dardan) that is transparent at the top and turns solid paper with a hairline once the page scrolls past 40px, when the name also fades into its left side. Two 12px conveyor belts (7px narrow) run the full height of both page edges; their roller marks move with the scroll.
 
-Below 1024px the stub follows the receipt after a row of slot-black perforation dots; above, it is sticky (`top: 7rem`), max 340px, rotated -2.5deg. Nav keys hide below 640px; the Print key hides below 1024px; the paper toggle stays at every width (40x40 swatch-only below 1024px).
-
-Information lines up as **leaders**: label, a 1.5px dotted ink rule filling the gap, value right-aligned. Bullet lists use a printed `- ` with hanging indent (`2ch`).
+At 760px and below, or on any coarse-pointer device, everything collapses to one column, meta goes inline above the text, the header keeps only an icon Full scan, LinkedIn and Email Dardan, and the lens becomes the band (see Components).
 
 ## Elevation & Depth
 
-Two depth models, one per world. Paper is a physical object lying on the counter, so each paper piece casts one soft, low drop shadow and nothing on paper is raised further. The terminal is a machine: the slot bar casts a short shadow over the counter and its keys sit on soft shadows. There are no hard offset shadows and no bevels anywhere.
+The surface is flat. Depth belongs to the instrument: the lens has a glass rim, the readout floats, and the primary button carries a soft drop so it reads as a physical key. Everything else is separated by rules, not shadows.
 
 ### Shadow Vocabulary
-- **Receipt on counter** (`box-shadow: 0 22px 40px -8px rgb(0 0 0 / 0.55), 0 2px 6px rgb(0 0 0 / 0.35)`): the main strip.
-- **Stub on counter** (`box-shadow: 0 18px 30px -6px rgb(0 0 0 / 0.55), 0 2px 5px rgb(0 0 0 / 0.3)`): the torn stub.
-- **Slot bar** (`box-shadow: 0 6px 14px rgb(0 0 0 / 0.35)`): sticky header over the counter.
-- **Key** (`box-shadow: 0 3px 8px rgb(0 0 0 / 0.35)`): every terminal key.
+- **Key drop** (`box-shadow: 0 10px 22px -14px rgb(16 28 40 / 0.7)`): primary button at rest; on hover it shifts to a blue-tinted `0 12px 24px -14px rgb(24 60 124 / 0.75)`. The small header button has none.
+- **Header seam** (`box-shadow: 0 1px 0 var(--rule), 0 8px 18px -16px rgb(20 32 44 / 0.4)`): the header once scrolled.
+- **Lens glass** (`0 0 0 1px rgb(26 31 35 / 0.26), inset 0 0 0 1px rgb(255 255 255 / 0.65), inset 0 -14px 26px -18px rgb(20 40 70 / 0.35), 0 26px 44px -26px rgb(16 30 48 / 0.55)`): the lens ring.
+- **Readout float** (`0 8px 18px -12px rgb(16 30 48 / 0.45)`): the readout panel.
 
 ### Named Rules
-**The Flat Print Rule.** Nothing printed on paper has a shadow, gradient or bevel. Depth on paper is only the sheet itself.
-
-**The Key Press Rule.** A key presses by moving down 2px and strengthening its border; its shadow does not change.
+**The Flat Surface Rule.** Nothing in the document layer casts a shadow except the primary button. Cards, panels and raised sections do not exist.
 
 ## Shapes
 
-Paper is square: zero radius everywhere on paper, with a serrated tear (a conic-gradient mask, 14px teeth) along the receipt's bottom and the stub's top (12px teeth). Stamps are 2px-bordered boxes rotated -2.5deg. Rules are 1.5px: dashed for separators, double for the header close, dotted for leaders, dithered for soft breaks. Terminal parts are lightly rounded: keys 5px, nav keys 4px, the slit's top corners 3px, the paper swatch 2px. The QR code is drawn as square heat dots with `crispEdges`.
+Square-shouldered and small-radius: 2px on INSIDE tags and the focus ring, 3px on the readout, 4px on buttons, the Full scan toggle and the skip link. The only round form is the lens itself, a perfect circle with four short tick marks at 12, 3, 6 and 9 o'clock. Lines are 1px hairlines throughout; job highlights are marked with a 10px horizontal dash, not a bullet. Icons are authored 16px line SVGs with one stroke weight (1.4 to 1.6, round caps).
 
 ## Components
 
 ### Buttons
-- **Terminal key** (slot bar): 40px tall, 5px radius, key-grey cap, 1px white/10% border, 13px on-ground text, soft key shadow. Hover lifts text to white; active translates 2px down and the border rises to white/30%.
-- **Primary key** (Email Dardan): same shape on a paper-coloured cap with bold ink text; active translates 2px and the border turns ink. It is the only paper-coloured control on the terminal.
-- **Paper toggle**: a terminal key with a small swatch of the stock in use; `aria-pressed` reflects merchant copy. Choice persists in `localStorage` and an inline head script applies it before paint.
-- **Paper button** (on receipt/stub/404): square ink block, paper text, double-width bold uppercase, arrow glyph as inline SVG; hover re-inks the block red.
+- **Shape:** gently squared (4px).
+- **Primary:** graphite fill, paper text, Archivo 600 wdth 96, a 16px mail icon, key drop shadow. Used for Email Dardan in the intro.
+- **Hover / Focus:** fill turns scanner blue with white text, 0.2s; pressed nudges down 1px; focus is the global 2px scanner-blue outline.
+- **Small:** the header Email Dardan, 9px 14px, 0.94rem, no shadow.
+- **Text link:** LinkedIn beside the primary, Archivo 560, underlined, with an out-arrow icon; underline turns scanner blue on hover.
 
-### Navigation
-Terminal-only. Three nav keys (Items, Stack, Total) in dim terminal text, 4px radius, hover fills key-grey with white text. The site name at left returns to the top. Navigation never prints on the paper.
+### Full scan toggle
+Mono label with a scan-frame icon, 1px rule border, transparent. Hover darkens border and text; pressed (aria-pressed) inverts to graphite. Rendered only once the scanner is running. Icon-only below 760px, the label kept for screen readers. Esc also leaves a full scan.
 
-### Band (signature)
-Section headings printed in reverse: an ink bar edge to edge with paper-coloured double-width bold uppercase. In print it becomes a black ruled heading with `break-after: avoid`.
+### INSIDE notes
+A plain-words note under each section explaining the mechanism in non-technical terms: 0.9rem in ink-3, max 60ch, led by a small bordered mono tag reading INSIDE. Inside the lens the note turns navy and the tag fills scanner blue, so the notes are what lights up under the scanner. The tag is the note's inline lead-in and appears nowhere else; it is not an eyebrow over headings.
 
-### Stamp (signature)
-Status mark at the foot of each line item: 2px currentColor border, bold, 0.14em tracking, rotated -2.5deg, 0.8em. Ink reads CAPTURED (finished); red reads AUTHORIZED · IN PROGRESS (current).
+### The lens (signature, desktop)
+A circular mask over the fixed X-ray layer, base radius clamp 112 to 178px (10.5vw), following the pointer on a spring and growing 20% after the pointer rests 650ms. The inside copy is magnified 3.5% about the lens centre, plus a loupe bulge toward the rim and a slightly darker glass edge. Before the pointer arrives the lens rests over the name, where the intro machine's densest corner sits. Keyboard focus moves the lens onto the focused element. Click-and-hold (200ms, on anything that is not a control) or the Full scan toggle widens it to the whole viewport; in a full scan every line of copy sits on a scanner-white paper label so dense X-ray never runs under text, the job machines slide into the right gutter, and the ring fades out.
 
-### Authorized bar
-A full-width red bar with paper text, double-width, 1.4em, 0.18em tracking. In print it becomes a 2px black box.
+### The band (signature, narrow and touch)
+A fixed horizontal strip across the middle of the screen, 20% of the viewport height clamped to 150 to 180px, that the page scrolls through. Its edges are see-through: a hairline plus a row of roller dots that travel with the scroll. No hold gesture; Full scan widens the band to the full screen.
 
-### Items-by-year chart
-Company names (narrow, uppercase) against bars on a 1.5px ink year axis with ticks. Current role is solid ink; finished roles are `.dither-50`. Caption in narrow ink.
+### Readout
+A floating mono panel: blinking signal-orange dot, "Scanning: <section>", the mechanism under the lens, and "Hold to widen". It sits in the right gutter level with the lens and jumps above or below the lens when they would collide. In a full scan it moves to the bottom left, over the empty date column (or the top left under the header when dates are there), and swaps the hint for a light / mixed / dense legend. On the band it shrinks to a section-name chip in the header's free left slot, so it never covers copy, and hides when the header has no room.
 
-### Stub
-A torn piece of the same paper: red Doto heading, paper button to email, address with a copy action, external links underlined 1.5px with arrow SVGs, location line and a QR in ink. Contact surfaces carry only email and LinkedIn as contact channels; never a phone number or postal address.
+### X-ray rendering
+Machines are closed solids rendered in two passes. Pass one accumulates signed view depth per material class (organic, mixed, metal) into a float target, so each pixel holds how much material a ray crossed. Pass two maps absorbed fraction and effective density to false colour: light material orange, mixed green, dense blue, each darkening with thickness, near-black where solids overlap, with unsharp edge enhancement, per-pixel grain and a faint line-scan streak per row. Only the region under the lens is drawn.
 
-### Paper with a body (signature feature)
-The receipt and the stub are sheets with weight (`components/receipt/body.tsx`, elements marked `data-body`). On desktop each leans toward the cursor (receipt up to 1.6°, stub up to 4°) around the middle of what is on screen, so the line being read stays put. On phones it follows the phone's tilt where the browser allows it without a permission prompt. A hard scroll swings the hanging receipt, and an under-damped spring settles it in about half a second. Leaning away from the top-left light dims the receipt with a flat overlay of at most 4.5% black. The end of the roll curls toward the viewer in three hinged creases (16°, 24°, 30°), each a flat facet mixed 3%, 7% and 12% toward ink, the last carrying the tear. Only transform and opacity change. The loop sleeps when still and drops the transform at rest so text stays crisp. Everything is off under `prefers-reduced-motion` and in print, apart from the static curl, which never prints either.
+### Machines per section
+Each scan section gets a machine that depicts its own claim, named in the readout: the intro's production line (design, build, deploy, run); for each role a mechanism matched to what that role says (payout splitter, catalog import rack, job clock, checkout line, A/B splitter, rotary press, integration hub, scissor lift, sign-in lock, vending machine); a tool board for Stack with one rail per group and one tool per entry; a ring binder for Education; an envelope for Contact. Machines turn slowly and speed up with scroll velocity.
 
-### Motion
-- **Feed:** the receipt enters from `translateY(-14lh)` in `steps(16, jump-none)` to `+1lh`, then settles with `cubic-bezier(0.16, 1, 0.3, 1)`; 1.25s.
-- **Stub drop:** from `-0.9rem` and -6deg to -2.5deg, 0.5s after a 1.2s delay, desktop only.
-- **Paper swap:** background steps in 3 over 0.25s.
-- **Lean and swing:** spring with stiffness 0.055 and damping 0.2; a scroll swing peaks around 1.3° on the receipt.
-- All of the above are off under `prefers-reduced-motion` and in print.
+### Conveyor belts
+12px fixed strips on both page edges (7px narrow), paper fill with repeating graphite roller ticks, ruled on the inner side, moving with the scroll.
 
-### Print
-`@media print` turns the receipt into a white CV: paper becomes #fff, slot, stub, toggles, QR and copy actions hide (`.no-print`), mask, shadow and offsets drop (`.print-flat`), bands become ruled headings, external links print their URL, and the transaction line becomes a "Contact:" line with email and LinkedIn.
+### 404
+The display numeral, a static readout line ("Scanning: nothing on the belt", dot not blinking), one sentence and a primary button home.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** print every paper glyph in full ink or `var(--red)`; rank secondary lines with `.narrow`, smaller size and uppercase tracking.
-- **Do** make greys on paper with `.dither-50` / `.dither-25`.
-- **Do** spend red only on authorization, the current role, the total, the Capture heading and interaction states (hover, focus ring, caret).
-- **Do** line up label/value pairs with dotted leaders and `tabular-nums`.
-- **Do** keep controls on the terminal as keys (40px, 5px radius, soft shadow, 2px press).
-- **Do** keep every new paper surface square-cornered with a serrated tear where it was torn.
-- **Do** check any new red against both stocks; the yellow stock needs red-merchant for 4.5:1.
-- **Do** give every new section a print rule: it must read as a plain CV.
+- **Do** keep the surface page complete on its own: all copy and both contact actions are server-rendered and readable with no JavaScript, no WebGL and no motion.
+- **Do** give every new scan section its own machine that depicts what the section says, a readout label, and a plain-words INSIDE note.
+- **Do** keep the lens layer aria-hidden and inert, with ids, links and labels stripped from the copy; pointer events always reach the real page.
+- **Do** stop drawing 1800ms after the last input; the loop runs only while the lens springs, widens, or the page moves.
+- **Do** honour prefers-reduced-motion fully: the lens jumps to the pointer with no spring, the radius and full scan change instantly, machines hold still, grain freezes, the readout dot stops blinking, smooth scrolling and UI transitions are off.
+- **Do** load the scanner only after a WebGL2 and float-render-target check; without it the Full scan control, lens, ring, band and readout never appear and the page stays as it is.
+- **Do** print a clean black-on-white CV at 10pt: no header, belts, lens or notes, external links followed by their address, the email address printed in place of the mailto button.
+- **Do** keep text AA: ink-3 (5.4:1) is the lightest reading grey on paper; scan orange is for display sizes only.
 
 ### Don't:
-- **Don't** put flat greys, tints, opacity or gradients on paper.
-- **Don't** use the terminal greys (ground-raised, key, on-ground, on-ground-dim) on paper.
-- **Don't** give printed elements shadows, bevels or hard offset shadows; keys get soft shadows only.
-- **Don't** set sentences in Doto.
-- **Don't** put navigation or controls on the receipt itself.
-- **Don't** publish a phone number or postal address anywhere; email and LinkedIn are the only contact channels.
-- **Don't** add motion that ignores `prefers-reduced-motion` or runs in print.
+- **Don't** put orange, green or X-ray blues on the surface layer; scanner blue is the only surface accent.
+- **Don't** use Martian Mono for headings or reading copy.
+- **Don't** add cards, raised panels or shadows to the document layer.
+- **Don't** let dense X-ray run under copy in a full scan; every line sits on its paper label.
+- **Don't** publish any contact channel besides email and LinkedIn: no phone number, postal address or GitHub link.
+- **Don't** invent metrics, testimonials, logos or numbers; every claim and every machine stands for something true in the work history.
+- **Don't** name API objects or versions in copy ("PHP", not "PHP 8.4"; "Stripe", not "PaymentIntents"), and don't list Kubernetes.
+- **Don't** run any motion in print, or any motion that ignores prefers-reduced-motion.

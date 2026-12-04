@@ -16,7 +16,7 @@ Personal portfolio of Dardan Asllani, Senior Full-Stack Software Engineer in Pri
 
 ## Positioning
 
-Most of his work is invisible by nature: payment lifecycles, webhooks, reconciliation, idempotency, catalog syncs, migrations. The site's claim is depth in the plumbing behind checkout and payouts (Stripe Connect, Adyen for Platforms, Shopify/WooCommerce integrations), owned from design through production support, not a gallery of screenshots.
+Most of his work is invisible by nature: payment lifecycles, webhooks, reconciliation, idempotency, catalog syncs, migrations. The site's claim is depth in the plumbing behind checkout and payouts (Stripe, Adyen, Shopify and WooCommerce integrations), owned from design through production support, not a gallery of screenshots.
 
 ## Operating Context
 
@@ -26,7 +26,7 @@ Most of his work is invisible by nature: payment lifecycles, webhooks, reconcili
 
 ## Capabilities and Constraints
 
-- Next.js 16 (App Router), React 19, Tailwind CSS 4; the page is fully static.
+- Next.js 16 (App Router), React 19, plain CSS, three.js loaded lazily for the scanner; the page is fully static.
 - Public contact: email asllanidardan@gmail.com and LinkedIn (linkedin.com/in/dardan-a-3669b6182). Never publish the phone number or home address from the LinkedIn export.
 - Employment wording follows LinkedIn: Woosa (engaged via tre plus) as current since Oct 2026; Sogody Jul 2022 to Oct 2026.
 - No downloadable CV on the site for now.

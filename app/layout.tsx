@@ -1,35 +1,37 @@
 import type { Metadata, Viewport } from 'next'
-import { Doto, Martian_Mono } from 'next/font/google'
+import { Archivo, Martian_Mono } from 'next/font/google'
 import './globals.css'
 
-const dot = Doto({ subsets: ['latin', 'latin-ext'], variable: '--font-doto', axes: ['ROND'] })
-const mono = Martian_Mono({ subsets: ['latin', 'latin-ext'], variable: '--font-martian', axes: ['wdth'] })
+// Archivo across its width axis: condensed for the name and headings, normal for text.
+const archivo = Archivo({ subsets: ['latin', 'latin-ext'], variable: '--font-archivo', axes: ['wdth'], display: 'swap' })
+// Martian Mono only for scanner readouts and Inside tags.
+const mono = Martian_Mono({ subsets: ['latin', 'latin-ext'], variable: '--font-martian', axes: ['wdth'], display: 'swap' })
+
+const description =
+  'Senior software engineer in Prishtina, Kosovo. Payments and e-commerce systems on Stripe, Adyen, Shopify and WooCommerce, built and run end to end.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://dardanasllani.com'),
   title: { default: 'Dardan Asllani, Senior Software Engineer', template: '%s · Dardan Asllani' },
-  description:
-    'Senior software engineer in Prishtina, Kosovo, working on payments and e-commerce: Stripe Connect, Adyen for Platforms, Shopify and WooCommerce integrations.',
-  openGraph: { type: 'profile', url: '/', siteName: 'Dardan Asllani' },
+  description,
+  openGraph: {
+    type: 'profile',
+    url: '/',
+    siteName: 'Dardan Asllani',
+    title: 'Dardan Asllani, Senior Software Engineer',
+    description,
+  },
+  twitter: { card: 'summary', title: 'Dardan Asllani, Senior Software Engineer', description },
 }
 
-export const viewport: Viewport = { themeColor: '#1e2124' }
-
-// Applies the saved paper stock before first paint, so the merchant copy never flashes white.
-const paperScript = `try{var c=localStorage.getItem('copy');if(c==='merchant')document.documentElement.dataset.copy=c}catch(e){}`
+export const viewport: Viewport = { themeColor: '#edf1f3', colorScheme: 'light' }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${dot.variable} ${mono.variable}`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: paperScript }} />
-      </head>
+    <html lang="en" className={`${archivo.variable} ${mono.variable}`} suppressHydrationWarning>
       <body>
-        <a
-          href="#content"
-          className="no-print sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-[var(--paper)] focus:px-4 focus:py-2 focus:text-sm focus:text-ink"
-        >
-          Skip to the receipt
+        <a className="skip" href="#surface">
+          Skip to content
         </a>
         {children}
       </body>

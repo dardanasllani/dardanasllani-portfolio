@@ -7,20 +7,18 @@ related_targets: []
 
 # Home (dardanasllani.com)
 
-Scope: the single-page portfolio at `/`. Mode: Experience. Audience: hiring managers for senior backend / payments roles. Action: email him or open LinkedIn. Proof: real roles, systems and stack from his CV and LinkedIn; no invented metrics.
+Scope: the single-page portfolio at `/`. Mode: Experience. Audience: hiring managers and engineering leads for senior backend / payments roles, on a laptop between profiles or a phone from LinkedIn. Action: email him; LinkedIn second. Proof: real roles, systems and stack from his CV and LinkedIn; no invented metrics.
 
 ## Direction contract
 
-THESIS: The career prints out as one two-colour thermal receipt for a hire that is authorized and waiting for the visitor to capture it. Refuses the hero + project-card grid of developer portfolios.
+THESIS: His work is invisible by nature, so the page is a calm finished document and a scanner lens shows the working machinery inside each section, in baggage-scanner false colour. Refuses the dark hero with a floating 3D object over a project-card grid, and the plain text CV.
 
-OWN-WORLD: Cool thermal-white paper strip (#eef1ee) running the full page height on a flat graphite terminal ground (#1e2124); heat-black ink, two-colour red (#c8102e) only for authorization, totals and the current role; merchant-copy yellow (#f2d86a) as the alternate paper stock. No gradients: greys are ordered dot dithers. Doto dot-matrix for double-height lines, Martian Mono (the printer's face) for everything else. Reverse-print bars, dot leaders, perforations, serrated tear edge.
+OWN-WORLD: Scanner-monitor cool white ground (#edf1f3), graphite ink, Archivo across its width axis (condensed for the giant name, normal for text), Martian Mono only for scanner readouts and INSIDE tags. X-ray layer: density-mapped procedural machines in scanner orange (light), green (mixed), blue (dense), darkening to near-black on overlap, with grain and row streaks. Thin conveyor roller marks on both page edges move with the scroll. Plain dark buttons, hairline section rules.
 
-STORY: The visitor reads the merchant header (name, role, Prishtina), the transaction block (AUTHORIZED, awaiting capture), the line items (roles with durations as prices and CAPTURED / AUTHORIZED status), scanned items (stack), a dithered year chart, education, then the total, and tears off the stub to email or open LinkedIn.
+STORY: The visitor reads the name and role, sees under the lens that each claim has a real mechanism behind it, scrolls through intro, every role (newest first), stack, education and contact, reads the plain-words INSIDE notes, and emails him or opens LinkedIn.
 
-FIRST VIEWPORT: Desktop: printer slot bar across the top with nav keys, copy toggle, print and Email key; receipt strip ~640px wide emerging from under the slot, offset left of centre; DARDAN / ASLLANI stacked in dot-matrix filling the strip width; role lines and transaction block below. The torn stub (email, LinkedIn, GitHub, QR) lies rotated on the counter to the right, sticky, so the action is always in view. Mobile: strip full width, Email key in the slot bar, stub after the perforation.
+FIRST VIEWPORT: Desktop: name set huge in condensed Archivo across the top; role, focus and place at left; intro and Email Dardan / LinkedIn at right; fixed header with Full scan, LinkedIn and Email Dardan; the lens resting over the name until the pointer arrives. Mobile: name stacked, a fixed horizontal scanner band across the middle of the screen, Email Dardan in the header.
 
-FORM: Till Roll, grounded candidate 5 of 7 (assigned). seed:337812ac9809ee19. Raises: dithers not gradients (PC-98); whole-line step feed with one overshoot (depot blind); state as printed mark, not hue (cutting bench); one continuous strip governs layout (curved crease).
+FORM: Scanner, Impeccable's pick (candidate 1 of 7, chosen over the assigned candidate 4). seed:581e0ddd7c09f960. Signature interaction: the lens follows the pointer on a spring and grows at rest; click-and-hold or Full scan X-rays the whole page; machines turn slowly and speed up with scroll; each section's machine depicts what that section says.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
-
-Signature interaction: on load the receipt feeds out of the slot in whole-line steps with one overshoot; printing the page (button or Cmd/Ctrl+P) produces a clean one-page CV; the paper toggle swaps customer copy (white) and merchant copy (yellow).

@@ -2,6 +2,18 @@ export type Social = { label: string; url: string }
 export type StackGroup = { label: string; items?: string[] }
 export type School = { school: string; course?: string; place?: string; years?: string }
 
+/**
+ * Plain-words notes on how a piece of work was built. They show on the page as
+ * quiet "Inside" footnotes and light up under the scanner lens. Each one only
+ * restates facts already given for that section; never a new claim.
+ */
+export type InsideNotes = {
+  intro?: string
+  stack?: string
+  education?: string
+  contact?: string
+}
+
 export type Profile = {
   name: string
   role?: string
@@ -14,6 +26,9 @@ export type Profile = {
   education?: School[]
   notes?: string[]
   certifications?: string[]
+  /** One line above the contact link. */
+  contactLine?: string
+  inside?: InsideNotes
 }
 
 export type Project = {
@@ -24,6 +39,8 @@ export type Project = {
   liveUrl?: string
   repoUrl?: string
   years?: string
+  /** Plain-words note on how it was built (see InsideNotes). */
+  inside?: string
 }
 
 export type Experience = {
@@ -37,6 +54,8 @@ export type Experience = {
   endDate?: string
   summary?: string
   highlights?: string[]
+  /** Plain-words note on how it was built (see InsideNotes). */
+  inside?: string
 }
 
 export type Portfolio = { profile: Profile; projects: Project[]; experience: Experience[] }
