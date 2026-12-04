@@ -69,7 +69,7 @@ export function Receipt({ profile, experience, projects }: Portfolio) {
             {experience.map((job, i) => {
               const current = !job.endDate
               return (
-                <li key={job._id} className="avoid-break">
+                <li key={job._id} className="avoid-break" data-scan={job._id} data-scan-label={job.company} data-scan-tag="+ In basket">
                   <Leader
                     label={
                       <span className="flex items-baseline gap-3">
@@ -118,7 +118,9 @@ export function Receipt({ profile, experience, projects }: Portfolio) {
           </ol>
 
           <Band id="years">Items by year</Band>
-          <YearChart items={experience} />
+          <div data-scan="years" data-scan-label="Timeline" data-scan-tag="+ In basket">
+            <YearChart items={experience} />
+          </div>
         </section>
       )}
 
@@ -126,7 +128,7 @@ export function Receipt({ profile, experience, projects }: Portfolio) {
       {profile.stack && profile.stack.length > 0 && (
         <section aria-labelledby="stack">
           <Band id="stack">Scanned items</Band>
-          <dl className="space-y-3">
+          <dl className="space-y-3" data-scan="stack" data-scan-label="Stack" data-scan-tag="+ In basket">
             {profile.stack.map((g) => (
               <div key={g.label} className="avoid-break grid gap-x-4 sm:grid-cols-[12ch_1fr]">
                 <dt className="wide font-bold uppercase">{g.label}</dt>
@@ -145,7 +147,7 @@ export function Receipt({ profile, experience, projects }: Portfolio) {
             {projects.map((p) => {
               const href = p.liveUrl || p.repoUrl
               return (
-                <li key={p._id} className="avoid-break">
+                <li key={p._id} className="avoid-break" data-scan={p._id} data-scan-label={p.title} data-scan-tag="+ In basket">
                   <Leader
                     label={
                       <h3 className="wide font-bold uppercase">
@@ -184,7 +186,7 @@ export function Receipt({ profile, experience, projects }: Portfolio) {
         <section aria-labelledby="education">
           <Band id="education">Education</Band>
           {profile.education && (
-            <ul className="space-y-3">
+            <ul className="space-y-3" data-scan="education" data-scan-label="Education" data-scan-tag="+ In basket">
               {profile.education.map((e) => (
                 <li key={e.school} className="avoid-break">
                   <Leader label={<span className="wide font-bold uppercase">{e.school}</span>} value={e.years ?? ''} />

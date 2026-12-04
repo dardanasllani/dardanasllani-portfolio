@@ -1,4 +1,5 @@
 import type { Profile } from '@/lib/types'
+import { Basket } from './basket'
 import { CopyEmail } from './controls'
 import { ArrowOut } from './parts'
 import { Qr } from './qr'
@@ -26,6 +27,8 @@ export function Stub({ profile }: { profile: Profile }) {
           Capture
         </h2>
         <p className="mt-3">Email or LinkedIn reaches me directly.</p>
+
+        <Basket />
 
         {profile.email && (
           <>

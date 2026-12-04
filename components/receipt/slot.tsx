@@ -1,3 +1,4 @@
+import { BasketCount } from './basket'
 import { PaperToggle, PrintButton } from './controls'
 
 const nav = [
@@ -39,6 +40,7 @@ export function Slot({ email }: { email?: string }) {
               className="inline-flex h-10 items-center rounded-[5px] border border-transparent bg-[var(--paper)] px-4 text-[13px] font-bold text-ink shadow-[0_3px_8px_rgb(0_0_0/0.35)] transition-transform active:translate-y-[2px] active:border-ink"
             >
               Email<span className="hidden lg:inline">&nbsp;Dardan</span>
+              <BasketCount />
             </a>
           )}
         </div>

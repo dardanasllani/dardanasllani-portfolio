@@ -143,7 +143,84 @@ body {
   }
 }
 
+/* ---------- The reading basket ---------- */
+
+/* A part scans in: the red line of the scanner passes over it once, and a tag
+   says where it went. Both are light on the paper, not print, and leave no mark. */
+[data-scan] {
+  position: relative;
+}
+.is-scanning::after {
+  content: '';
+  position: absolute;
+  inset-inline: -0.75rem;
+  top: 0;
+  height: 2px;
+  background: var(--red);
+  pointer-events: none;
+  animation: scan-pass 0.7s steps(14, jump-none) both;
+}
+.is-scanning::before {
+  content: attr(data-scan-tag);
+  position: absolute;
+  right: 0;
+  top: -1.55em;
+  z-index: 1;
+  padding: 0.05em 0.5em;
+  background: var(--red);
+  color: var(--paper);
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  pointer-events: none;
+  animation: scan-tag 1.8s steps(1, end) both;
+}
+@keyframes scan-pass {
+  0% {
+    top: 0;
+  }
+  99% {
+    top: 100%;
+    visibility: visible;
+  }
+  100% {
+    top: 100%;
+    visibility: hidden;
+  }
+}
+@keyframes scan-tag {
+  0%,
+  35% {
+    visibility: hidden;
+  }
+  36%,
+  100% {
+    visibility: visible;
+  }
+}
+
+/* A new basket line prints left to right, the way the head lays it down */
+.basket-line {
+  animation: print-line 0.5s steps(12, jump-none) both;
+}
+@keyframes print-line {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .is-scanning::after,
+  .is-scanning::before {
+    display: none;
+  }
+  .basket-line {
+    animation: none;
+  }
   .stub-drop {
     animation: none;
   }

@@ -30,6 +30,7 @@ Most of his work is invisible by nature: payment lifecycles, webhooks, reconcili
 - Public contact: email asllanidardan@gmail.com and LinkedIn (linkedin.com/in/dardan-a-3669b6182). Never publish the phone number or home address from the LinkedIn export.
 - Employment wording follows LinkedIn: Woosa (engaged via tre plus) as current since Oct 2026; Sogody Jul 2022 to Oct 2026.
 - No downloadable CV on the site for now.
+- Wording names platforms, not API objects or versions: "PHP", not "PHP 8.4"; "Stripe" and "Adyen", not "Stripe Connect" or "PaymentIntents". No Kubernetes, no GitHub link.
 
 ## Evidence on Hand
 

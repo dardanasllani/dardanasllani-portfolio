@@ -15,15 +15,14 @@ export const portfolio: Portfolio = {
     email: 'asllanidardan@gmail.com',
     socials: [
       { label: 'LinkedIn', url: 'https://www.linkedin.com/in/dardan-a-3669b6182/' },
-      { label: 'GitHub', url: 'https://github.com/dardanasllani' },
     ],
     stack: [
-      { label: 'Payments', items: ['Stripe Connect', 'PaymentIntents', 'Adyen for Platforms', 'Webhooks', 'Reconciliation'] },
-      { label: 'Backend', items: ['PHP 8.4', 'Symfony', 'Laravel', 'Node.js', 'NestJS', 'Ruby on Rails'] },
-      { label: 'Frontend', items: ['Nuxt', 'Vue', 'React', 'Next.js', 'TypeScript', 'Tailwind CSS'] },
+      { label: 'Payments', items: ['Stripe', 'Adyen', 'Marketplace payouts', 'Webhooks', 'Reconciliation'] },
+      { label: 'Backend', items: ['PHP', 'Symfony', 'Laravel', 'Node.js', 'NestJS'] },
+      { label: 'Frontend', items: ['Vue', 'Nuxt', 'React', 'Next.js', 'TypeScript'] },
       { label: 'Data', items: ['PostgreSQL', 'MySQL'] },
-      { label: 'Commerce', items: ['Shopify', 'Liquid', 'WooCommerce'] },
-      { label: 'Ops & tests', items: ['Docker', 'Kubernetes', 'GitHub Actions', 'PHPUnit', 'Behat'] },
+      { label: 'E-commerce', items: ['Shopify', 'WooCommerce'] },
+      { label: 'Delivery', items: ['Automated testing', 'Docker', 'CI/CD'] },
     ],
     education: [
       { school: 'Universum College', course: 'Computer Software Engineering', place: 'Lipjan', years: '2019 – 2022' },
@@ -48,12 +47,12 @@ export const portfolio: Portfolio = {
       summary:
         'Plugins and integrations that connect WooCommerce and Shopify stores to marketplaces, dropshipping suppliers and payment providers.',
       highlights: [
-        'Middleware platform on PHP 8.4, Symfony and PostgreSQL',
-        'Adyen for Platforms and Stripe Connect: account holders, balances, sweeps, rolling reserves',
-        'Webhook-driven payment lifecycle: captures, refunds, chargebacks',
-        'Supplier catalog imports over HTTP and FTP: upserts, stale records, truncated feeds, rate limits',
-        'Merchant payments dashboard in Nuxt, Vue and TypeScript with embedded Adyen and Stripe components',
-        'Background jobs, monitoring, PHPUnit and Behat tests',
+        'Backend development on the middleware platform, built on PHP, Symfony and PostgreSQL',
+        'Marketplace payments on Adyen and Stripe: merchant accounts, balances, payouts and reserves',
+        'Webhook-driven payment lifecycle: captures, refunds and disputes',
+        'Supplier catalog imports that survive partial feeds and stay within API rate limits',
+        'Merchant payments dashboard in Nuxt, Vue and TypeScript',
+        'Background jobs, monitoring and automated tests across the integrations',
       ],
     },
     {
@@ -65,11 +64,11 @@ export const portfolio: Portfolio = {
       endDate: '2026-10-01',
       summary: "Core engineer on the payment, checkout and commerce systems behind Sogody's production e-commerce products.",
       highlights: [
-        'Stripe payment and checkout flows: PaymentIntents, webhooks, refunds, connected accounts, transfers',
-        'Reconciliation, failure handling and idempotency',
-        'Multi-product cart and checkout: pricing, promotions, wallet payments, shipping, order creation',
+        'Stripe payments and checkout, including refunds, marketplace payouts and transfers',
+        'Reconciliation, failure handling and idempotent payment processing',
+        'Multi-product cart and checkout: pricing, promotions, wallet payments, shipping and order creation',
         'Migrations from Shopify to Laravel and Vue on PostgreSQL',
-        'Internal apps with Symfony, Nuxt, NestJS, Node.js and Rails on Docker and Kubernetes',
+        'Internal applications and backend services with Symfony, Nuxt, NestJS and Node.js',
       ],
     },
     {
@@ -82,9 +81,9 @@ export const portfolio: Portfolio = {
       endDate: '2025-03-01',
       summary: 'International e-commerce and web-platform projects.',
       highlights: [
-        'Conversion work and A/B tests on Shopify, WooCommerce and Next.js',
+        'Conversion optimisation and A/B testing on Shopify, WooCommerce and Next.js',
         'Performance, accessibility, technical SEO and structured data',
-        'React, Next.js and Node.js features; reviewed team implementations',
+        'React, Next.js and Node.js features, plus code review for the team',
       ],
     },
     {
@@ -95,7 +94,7 @@ export const portfolio: Portfolio = {
       startDate: '2022-05-01',
       endDate: '2023-01-01',
       summary: "One of Kosovo's highest-traffic media platforms.",
-      highlights: ['PHP, WordPress and MySQL features for a large public audience', 'Performance and technical SEO'],
+      highlights: ['PHP and WordPress features for a large public audience', 'Performance and technical SEO'],
     },
     {
       _id: 'tactica',
@@ -105,7 +104,7 @@ export const portfolio: Portfolio = {
       startDate: '2021-09-01',
       endDate: '2022-07-01',
       summary: 'Websites and web apps for clients across industries.',
-      highlights: ['PHP, JavaScript, WordPress, REST APIs and third-party integrations'],
+      highlights: ['PHP and WordPress builds, REST APIs and third-party integrations'],
     },
     {
       _id: 'vision-agency',
@@ -123,14 +122,14 @@ export const portfolio: Portfolio = {
       _id: 'mjekrra',
       title: 'Mjekrra Store',
       summary: 'Custom Shopify store, designed and built end to end: commerce features, responsive design, performance and technical SEO.',
-      tags: ['Shopify', 'Liquid', 'JavaScript'],
+      tags: ['Shopify', 'JavaScript'],
       years: '2024',
     },
     {
       _id: 'sogody-internal',
       title: 'Internal apps at Sogody',
       summary: 'Deployed full-stack apps and backend services used inside the company: APIs, authentication, business logic.',
-      tags: ['Node.js', 'NestJS', 'Nuxt', 'Symfony', 'Rails'],
+      tags: ['Symfony', 'NestJS', 'Nuxt', 'Node.js'],
       years: '2023 – 2026',
     },
   ],
