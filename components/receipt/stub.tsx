@@ -1,5 +1,4 @@
 import type { Profile } from '@/lib/types'
-import { Basket } from './basket'
 import { CopyEmail } from './controls'
 import { ArrowOut } from './parts'
 import { Qr } from './qr'
@@ -13,6 +12,8 @@ export function Stub({ profile }: { profile: Profile }) {
     <aside
       id="stub"
       aria-labelledby="stub-title"
+      data-body="4"
+      data-swing="0.5"
       className="no-print mt-10 self-start lg:sticky lg:top-28 lg:mt-24 lg:max-w-[340px]"
     >
       {/* Perforation on small screens, where the stub follows the receipt */}
@@ -27,8 +28,6 @@ export function Stub({ profile }: { profile: Profile }) {
           Capture
         </h2>
         <p className="mt-3">Email or LinkedIn reaches me directly.</p>
-
-        <Basket />
 
         {profile.email && (
           <>

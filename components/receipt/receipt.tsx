@@ -4,6 +4,7 @@ import { PrintTime } from './controls'
 import { duration, monthYear, months } from './dates'
 import { ArrowOut, Band, Leader, Rule } from './parts'
 import { Qr } from './qr'
+import { PaperTail } from './body'
 
 export function Receipt({ profile, experience, projects }: Portfolio) {
   const [first, ...rest] = profile.name.toUpperCase().split(/\s+/)
@@ -13,10 +14,15 @@ export function Receipt({ profile, experience, projects }: Portfolio) {
   const since = experience.length ? [...experience].sort((a, b) => a.startDate.localeCompare(b.startDate))[0].startDate : undefined
 
   return (
+    <div
+      data-body="1.6"
+      data-swing="1"
+      className="feed print-flat relative z-0 -mt-2 self-start text-[clamp(12.5px,0.3vw+11.4px,15px)] leading-[1.6] will-change-transform"
+    >
     <article
       id="top"
       aria-label={`Receipt: ${profile.name}`}
-      className="paper feed tear-bottom print-flat relative z-0 -mt-2 px-5 pt-10 pb-16 text-[clamp(12.5px,0.3vw+11.4px,15px)] leading-[1.6] shadow-[0_22px_40px_-8px_rgb(0_0_0/0.55),0_2px_6px_rgb(0_0_0/0.35)] [container-type:inline-size] sm:px-9"
+      className="paper print-flat relative px-5 pt-10 pb-12 shadow-[0_22px_40px_-8px_rgb(0_0_0/0.55),0_2px_6px_rgb(0_0_0/0.35)] [container-type:inline-size] sm:px-9"
     >
       {/* Merchant header */}
       <header className="text-center">
@@ -69,7 +75,7 @@ export function Receipt({ profile, experience, projects }: Portfolio) {
             {experience.map((job, i) => {
               const current = !job.endDate
               return (
-                <li key={job._id} className="avoid-break" data-scan={job._id} data-scan-label={job.company} data-scan-tag="+ In basket">
+                <li key={job._id} className="avoid-break">
                   <Leader
                     label={
                       <span className="flex items-baseline gap-3">
@@ -118,9 +124,7 @@ export function Receipt({ profile, experience, projects }: Portfolio) {
           </ol>
 
           <Band id="years">Items by year</Band>
-          <div data-scan="years" data-scan-label="Timeline" data-scan-tag="+ In basket">
-            <YearChart items={experience} />
-          </div>
+          <YearChart items={experience} />
         </section>
       )}
 
@@ -128,7 +132,7 @@ export function Receipt({ profile, experience, projects }: Portfolio) {
       {profile.stack && profile.stack.length > 0 && (
         <section aria-labelledby="stack">
           <Band id="stack">Scanned items</Band>
-          <dl className="space-y-3" data-scan="stack" data-scan-label="Stack" data-scan-tag="+ In basket">
+          <dl className="space-y-3">
             {profile.stack.map((g) => (
               <div key={g.label} className="avoid-break grid gap-x-4 sm:grid-cols-[12ch_1fr]">
                 <dt className="wide font-bold uppercase">{g.label}</dt>
@@ -147,7 +151,7 @@ export function Receipt({ profile, experience, projects }: Portfolio) {
             {projects.map((p) => {
               const href = p.liveUrl || p.repoUrl
               return (
-                <li key={p._id} className="avoid-break" data-scan={p._id} data-scan-label={p.title} data-scan-tag="+ In basket">
+                <li key={p._id} className="avoid-break">
                   <Leader
                     label={
                       <h3 className="wide font-bold uppercase">
@@ -186,7 +190,7 @@ export function Receipt({ profile, experience, projects }: Portfolio) {
         <section aria-labelledby="education">
           <Band id="education">Education</Band>
           {profile.education && (
-            <ul className="space-y-3" data-scan="education" data-scan-label="Education" data-scan-tag="+ In basket">
+            <ul className="space-y-3">
               {profile.education.map((e) => (
                 <li key={e.school} className="avoid-break">
                   <Leader label={<span className="wide font-bold uppercase">{e.school}</span>} value={e.years ?? ''} />
@@ -266,6 +270,9 @@ export function Receipt({ profile, experience, projects }: Portfolio) {
           {' · '}keep for your records
         </p>
       </footer>
+      <div data-shade aria-hidden className="shade no-print" />
     </article>
+    <PaperTail />
+    </div>
   )
 }

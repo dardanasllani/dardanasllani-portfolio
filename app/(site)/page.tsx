@@ -2,7 +2,7 @@ import { portfolio } from '@/lib/content'
 import { Slot } from '@/components/receipt/slot'
 import { Receipt } from '@/components/receipt/receipt'
 import { Stub } from '@/components/receipt/stub'
-import { Scanner } from '@/components/receipt/basket'
+import { PaperBody } from '@/components/receipt/body'
 
 export default function HomePage() {
   return (
@@ -12,7 +12,7 @@ export default function HomePage() {
         <Receipt {...portfolio} />
         <Stub profile={portfolio.profile} />
       </main>
-      <Scanner />
+      <PaperBody />
     </>
   )
 }

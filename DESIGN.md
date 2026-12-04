@@ -226,15 +226,14 @@ Company names (narrow, uppercase) against bars on a 1.5px ink year axis with tic
 ### Stub
 A torn piece of the same paper: red Doto heading, paper button to email, address with a copy action, external links underlined 1.5px with arrow SVGs, location line and a QR in ink. Contact surfaces carry only email and LinkedIn as contact channels; never a phone number or postal address.
 
-### Reading basket (signature feature)
-The page works like a checkout (`components/receipt/basket.tsx`). Each job, the timeline, the stack, each project and education carry `data-scan`; once one has been read for 2 seconds it scans into "Your basket" on the stub, with its reading time, a running "Time at the counter" and a per-visit idempotency key (`DA-` plus 8 hex, kept in sessionStorage). The stub shows the latest 4 lines and folds older ones into "+ N earlier items"; the slot's Email key shows the count. Every `mailto:` link is the checkout: on click it carries the basket into the email draft. A second checkout prints "Same key, same order. Not charged twice." in red. Nothing is sent anywhere except the email the visitor chooses to send.
+### Paper with a body (signature feature)
+The receipt and the stub are sheets with weight (`components/receipt/body.tsx`, elements marked `data-body`). On desktop each leans toward the cursor (receipt up to 1.6°, stub up to 4°) around the middle of what is on screen, so the line being read stays put. On phones it follows the phone's tilt where the browser allows it without a permission prompt. A hard scroll swings the hanging receipt, and an under-damped spring settles it in about half a second. Leaning away from the top-left light dims the receipt with a flat overlay of at most 4.5% black. The end of the roll curls toward the viewer in three hinged creases (16°, 24°, 30°), each a flat facet mixed 3%, 7% and 12% toward ink, the last carrying the tear. Only transform and opacity change. The loop sleeps when still and drops the transform at rest so text stays crisp. Everything is off under `prefers-reduced-motion` and in print, apart from the static curl, which never prints either.
 
 ### Motion
-- **Scan:** a 2px red scanner line passes over the item in `steps(14)` over 0.7s, and a red "+ In basket" tag shows above it until 1.8s. Both are light on the paper, not print, and leave no mark.
-- **Basket line:** each new line prints left to right with `clip-path` in `steps(12)` over 0.5s.
 - **Feed:** the receipt enters from `translateY(-14lh)` in `steps(16, jump-none)` to `+1lh`, then settles with `cubic-bezier(0.16, 1, 0.3, 1)`; 1.25s.
 - **Stub drop:** from `-0.9rem` and -6deg to -2.5deg, 0.5s after a 1.2s delay, desktop only.
 - **Paper swap:** background steps in 3 over 0.25s.
+- **Lean and swing:** spring with stiffness 0.055 and damping 0.2; a scroll swing peaks around 1.3° on the receipt.
 - All of the above are off under `prefers-reduced-motion` and in print.
 
 ### Print
