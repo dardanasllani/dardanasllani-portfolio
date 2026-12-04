@@ -15,6 +15,11 @@ export function SiteHeader({ profile }: { profile: Profile }) {
             LinkedIn
           </a>
         )}
+        {profile.cv && (
+          <a className="bar-link bar-cv" href={profile.cv} download>
+            Download CV
+          </a>
+        )}
         {profile.email && (
           <a className="btn btn-small" href={`mailto:${profile.email}`}>
             Email Dardan

@@ -2,7 +2,7 @@
 // Sections that have a machine under them carry `scan` + `data-scan` (the lens
 // readout label) and an id the scanner anchors its machine to.
 import type { Experience, Portfolio, Project } from '@/lib/types'
-import { ArrowIcon, MailIcon, OutIcon } from './icons'
+import { ArrowIcon, DownloadIcon, MailIcon, OutIcon } from './icons'
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
@@ -121,6 +121,11 @@ export function SitePage({ data }: { data: Portfolio }) {
                     Email Dardan
                   </a>
                 )}
+                {p.cv && (
+                  <a className="text-link" href={p.cv} download>
+                    Download CV <DownloadIcon />
+                  </a>
+                )}
                 {linkedin && (
                   <a className="text-link" href={linkedin.url} rel="me noopener">
                     LinkedIn <OutIcon />
@@ -237,11 +242,18 @@ export function SitePage({ data }: { data: Portfolio }) {
                 </a>
               )}
               {p.email && <p className="contact-addr">{p.email}</p>}
-              {linkedin && (
+              {(p.cv || linkedin) && (
                 <p className="contact-alt">
-                  <a className="text-link" href={linkedin.url} rel="me noopener">
-                    LinkedIn <OutIcon />
-                  </a>
+                  {p.cv && (
+                    <a className="text-link" href={p.cv} download>
+                      Download CV <DownloadIcon />
+                    </a>
+                  )}
+                  {linkedin && (
+                    <a className="text-link" href={linkedin.url} rel="me noopener">
+                      LinkedIn <OutIcon />
+                    </a>
+                  )}
                 </p>
               )}
             </div>

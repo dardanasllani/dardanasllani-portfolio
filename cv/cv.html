@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DARDAN ASLLANI Resume</title>
+<!-- Source of public/Dardan_Asllani_CV.pdf. Rebuild with: sh cv/build.sh -->
+<style>
+  @font-face { font-family: Roboto; font-weight: 400; font-style: normal; src: url(fonts/Roboto-Regular.ttf); }
+  @font-face { font-family: Roboto; font-weight: 700; font-style: normal; src: url(fonts/Roboto-Bold.ttf); }
+  @font-face { font-family: Roboto; font-weight: 400; font-style: italic; src: url(fonts/Roboto-Italic.ttf); }
+  /* Rebuild of the FlowCV export (Roboto, A4), measured from the original PDF in points. */
+  @page { size: 594.96pt 841.92pt; margin: var(--mt, 32.2pt) 34.5pt 28pt 33.75pt; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-variant-ligatures: none; font-family: Roboto, sans-serif; font-size: 10pt; line-height: 12.75pt; color: #000; background: #fff; font-kerning: normal; }
+  a { color: inherit; text-decoration: none; }
+
+  header { margin-top: var(--head-mt, -1.55pt); }
+  .name { font-size: 18pt; line-height: 22.95pt; font-weight: 700; }
+  .title { font-size: 12pt; line-height: 15.3pt; font-style: italic; margin-top: var(--title-mt, 2.12pt); }
+  .contact { margin-top: var(--contact-mt, 8.45pt); }
+  .contact .sep { display: inline-block; width: var(--csep, 16.6pt); text-align: center; }
+  .contact .u { text-decoration: underline; text-decoration-thickness: 0.75pt; text-underline-offset: 0.8pt; }
+
+  h2 { font-size: 11.5pt; line-height: 13.16pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; border-bottom: 0.75pt solid #000; padding-top: 0.75pt; padding-bottom: var(--h2-pb, 0.34pt); margin-top: var(--h2-mt, 9.8pt); margin-bottom: var(--h2-mb, 5pt); break-after: avoid; }
+  section + section h2 { margin-top: 10.55pt; margin-bottom: 5.75pt; }
+  header + section h2 { margin-top: var(--h2-first-mt, 16.55pt); }
+
+  .entry { margin-top: var(--entry-mt, 6.4pt); }
+  h2 + .entry, h2 + p { margin-top: 0; }
+  .entry.gap { margin-top: var(--entry-gap-mt, 13.25pt); }
+  .head { display: flex; justify-content: space-between; font-size: 10.24pt; line-height: 13.06pt; break-after: avoid; }
+  .head b { font-weight: 700; }
+  .head .where { margin-right: -0.4pt; }
+  .head .where i { font-style: italic; }
+  .head .where .sep { display: inline-block; width: var(--hsep, 12.0pt); text-align: center; }
+  .body { padding-left: 8pt; }
+  .body > * + * { margin-top: var(--para-mt, 6pt); }
+  ul { list-style: none; }
+  li { position: relative; padding-left: 9pt; }
+  li + li { margin-top: var(--li-mt, 0.25pt); }
+  li::before { content: ""; position: absolute; left: 1.5pt; top: var(--dash-top, 7.6pt); width: 3pt; border-top: 0.75pt solid #000; }
+  .proj .body { margin-top: -0.75pt; }
+  /* the newer Roboto Italic runs about 1% narrower than the one FlowCV embedded */
+  .title, .head i { letter-spacing: 0.0055em; }
+  li, .tools, .head { break-inside: avoid; }
+  p { orphans: 2; widows: 2; }
+  .tools b { font-weight: 700; }
+  .edu + .edu { margin-top: var(--edu-mt, 6.7pt); }
+</style>
+</head>
+<body>
+<header>
+  <div class="name">DARDAN ASLLANI</div>
+  <div class="title">Senior Full-Stack Software Engineer</div>
+  <div class="contact"><a href="mailto:asllanidardan@gmail.com">asllanidardan@gmail.com</a><span class="sep">|</span>Prishtina, Kosovo<span class="sep">|</span><a class="u" href="https://www.linkedin.com/in/dardan-a-3669b6182/">linkedin.com/in/dardan-a-3669b6182</a></div>
+</header>
+
+<section>
+  <h2>Summary</h2>
+  <p>Senior Full-Stack Software Engineer with 5+ years of experience building and maintaining production systems, with a strong focus on backend-heavy applications, e-commerce, and payments. Extensive hands-on experience designing complex Stripe payment flows, scalable APIs, and business-critical backend systems, alongside Shopify integrations and migrations. Experienced with Node.js, TypeScript, Nuxt, Laravel, Symfony, Vue.js, and PostgreSQL, including nearly two years working with Nuxt on deployed internal applications. Comfortable independently owning complex systems from technical design and implementation through deployment, production support, and long-term maintenance.</p>
+</section>
+
+<section>
+  <h2>Experience</h2>
+  <div class="entry">
+    <div class="head"><span><b>Senior Software Engineer,</b> Woosa</span><span class="where"><i>Netherlands</i><span class="sep">|</span><i>10/2026 – Present</i></span></div>
+    <div class="body">
+      <p>Senior engineer, engaged through tre plus, working on the plugins and integrations that connect WooCommerce and Shopify stores to marketplaces, dropshipping suppliers, and payment providers.</p>
+      <ul>
+        <li>Developed backend features on the middleware platform behind the integrations, built on PHP, Symfony, and PostgreSQL.</li>
+        <li>Built marketplace payments on Adyen and Stripe, covering merchant accounts, balances, payouts, and reserves.</li>
+        <li>Implemented the webhook-driven payment lifecycle, including captures, refunds, and disputes.</li>
+        <li>Built supplier catalog imports that handle partial feeds and stay within API rate limits.</li>
+        <li>Developed the merchant payments dashboard using Nuxt, Vue.js, and TypeScript.</li>
+        <li>Maintained background jobs, monitoring, and automated tests across the integrations.</li>
+      </ul>
+      <p class="tools"><b>Tools:</b> PHP • Symfony • PostgreSQL • Adyen • Stripe • WooCommerce • Shopify • Nuxt • Vue.js • TypeScript</p>
+    </div>
+  </div>
+  <div class="entry">
+    <div class="head"><span><b>Software Engineer,</b> Sogody</span><span class="where"><i>Pristina, Kosovo</i><span class="sep">|</span><i>07/2022 – 10/2026</i></span></div>
+    <div class="body">
+      <p>Core engineer responsible for the architecture, development, and long-term maintenance of production e-commerce and ownership systems, with significant ownership across payments, checkout, backend systems, commerce integrations, and platform migrations.</p>
+      <ul>
+        <li>Designed and evolved complex Stripe payment and checkout flows, including PaymentIntents, webhooks, refunds, connected accounts, transfers, payment reconciliation, failure handling, and idempotency.</li>
+        <li>Led the development of a multi-product cart and checkout architecture covering pricing, promotions, wallet payments, shipping, order creation, and payment processing.</li>
+        <li>Designed and maintained scalable backend APIs, relational data models, background processing, authentication, and business-critical application logic.</li>
+        <li>Worked extensively across Shopify and headless commerce projects, including Shopify integrations, custom commerce functionality, and migrations from Shopify stores to Laravel/Vue applications backed by PostgreSQL.</li>
+        <li>Built and maintained backend services and internal applications using Node.js, NestJS, TypeScript, Nuxt, and Symfony, with Nuxt used professionally for close to two years across deployed internal projects.</li>
+        <li>Worked across the full lifecycle of commerce migration projects, including data migration, backend architecture, API integrations, frontend functionality, and production deployment.</li>
+        <li>Owned features and systems end-to-end from technical design and architecture through implementation, testing, deployment, production support, and ongoing maintenance.</li>
+      </ul>
+      <p class="tools"><b>Tools:</b> PHP • Laravel • Symfony • JavaScript • TypeScript • Node.js • NestJS • Nuxt • PostgreSQL • MySQL • React • Vue.js • Tailwind CSS • Flutter • Dart • Shopify • Stripe • Docker • Kubernetes • GitHub Actions</p>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="head"><span><b>Software Engineer (Contract),</b> Golden Web</span><span class="where"><i>Tbilisi, Georgia</i><span class="sep">|</span><i>11/2024 – 03/2025</i></span></div>
+    <div class="body">
+      <p>Full-stack engineer working across international e-commerce and web-platform projects, with responsibility spanning technical delivery, conversion optimization, frontend development, performance, SEO, and collaboration with growth and business teams.</p>
+      <ul>
+        <li>Owned features and optimization initiatives from technical planning through implementation, testing, and production rollout.</li>
+        <li>Led conversion rate optimization and experimentation work across Shopify, WooCommerce, and Next.js applications, translating CRO hypotheses into A/B tests, UX improvements, and production functionality.</li>
+        <li>Built and maintained frontend and full-stack features using React, Next.js, JavaScript, TypeScript, and Node.js.</li>
+        <li>Developed reusable components and technical solutions supporting ongoing experimentation and conversion optimization.</li>
+        <li>Improved web performance, maintainability, accessibility, and customer experience across production applications.</li>
+        <li>Implemented technical SEO improvements covering crawlability, structured data, performance, and search visibility.</li>
+        <li>Worked closely with marketing and business stakeholders and reviewed team implementations to support reliable delivery across multiple client projects.</li>
+      </ul>
+      <p class="tools"><b>Tools:</b> JavaScript • TypeScript • React • Next.js • Node.js • Shopify • WooCommerce • CRO • A/B Testing • Technical SEO • Performance Optimization • Structured Data</p>
+    </div>
+  </div>
+
+  <div class="entry gap">
+    <div class="head"><span><b>Junior Software Engineer,</b> Klan Kosova</span><span class="where"><i>Fushë Kosovë, Kosovo</i><span class="sep">|</span><i>05/2022 – 01/2023</i></span></div>
+    <div class="body">
+      <p>Software engineer contributing to one of Kosovo's highest-traffic media platforms, working across application development, performance, maintainability, and technical SEO.</p>
+      <ul>
+        <li>Developed and maintained production features for a high-traffic content and media platform.</li>
+        <li>Worked with PHP, JavaScript, MySQL, and WordPress across user-facing functionality and backend systems.</li>
+        <li>Improved application performance and maintainability across an established production codebase.</li>
+        <li>Implemented technical SEO improvements supporting crawlability, search visibility, and content discovery.</li>
+        <li>Collaborated with editorial, SEO, and business teams to translate publishing and operational requirements into production software.</li>
+        <li>Supported ongoing debugging and maintenance of a platform serving a large public audience.</li>
+      </ul>
+      <p class="tools"><b>Tools:</b> PHP • JavaScript • MySQL • WordPress • HTML • CSS • Technical SEO</p>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="head"><span><b>Junior Software Engineer,</b> Tactica</span><span class="where"><i>Pristina, Kosovo</i><span class="sep">|</span><i>08/2021 – 07/2022</i></span></div>
+    <div class="body">
+      <p>Software engineer delivering websites, applications, and digital solutions for clients across multiple industries while building a strong foundation in production software engineering.</p>
+      <ul>
+        <li>Developed and maintained websites and web applications across multiple client projects.</li>
+        <li>Built backend and frontend functionality using PHP, JavaScript, MySQL, WordPress, and REST APIs.</li>
+        <li>Built maintainable solutions that could evolve alongside changing client requirements.</li>
+        <li>Improved website performance, accessibility, responsiveness, and technical SEO.</li>
+        <li>Integrated third-party services and APIs into client applications.</li>
+        <li>Collaborated with designers, SEO specialists, and project managers to deliver production-ready software.</li>
+      </ul>
+      <p class="tools"><b>Tools:</b> PHP • JavaScript • MySQL • WordPress • REST APIs • HTML • CSS • Bootstrap • Technical SEO</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="head edu"><span><b>B.Sc. Computer Science,</b> Universum College</span><span class="where"><i>Lipjan, Kosovo</i><span class="sep">|</span><i>10/2019 – 06/2023</i></span></div>
+  <div class="head edu"><span><b>Computer Science Exchange Semester,</b> Óbuda University</span><span class="where"><i>Budapest, Hungary</i><span class="sep">|</span><i>02/2021 – 06/2021</i></span></div>
+</section>
+
+<section>
+  <h2>Internships</h2>
+  <div class="entry">
+    <div class="head"><span><b>Software Engineer Intern,</b> Vision Agency</span><span class="where"><i>Prishtina, Kosovo</i><span class="sep">|</span><i>10/2019 – 01/2021</i></span></div>
+    <div class="body">
+      <p>Completed a work-study internship while pursuing a Computer Science degree, contributing to client projects and building a strong foundation in full-stack software development.</p>
+      <ul>
+        <li>Developed responsive websites and web applications using PHP, JavaScript, HTML, CSS, Bootstrap, and WordPress.</li>
+        <li>Gained hands-on experience with backend development, mobile development, networking fundamentals, and software testing.</li>
+        <li>Collaborated with senior developers while balancing practical engineering work alongside academic studies.</li>
+        <li>Awarded a fully funded scholarship through Universum College after being selected from approximately 800 applicants.</li>
+      </ul>
+      <p class="tools"><b>Tools:</b> PHP • JavaScript • HTML • CSS • Bootstrap • WordPress • Flutter • Dart • C# • Python • Selenium</p>
+    </div>
+  </div>
+</section>
+
+<section class="proj">
+  <h2>Projects</h2>
+  <div class="entry">
+    <div class="head"><span><b>Internal Software Projects,</b> Sogody</span><span class="where"><i>2023 – 2026</i></span></div>
+    <div class="body">
+      <p>Developed and maintained deployed internal full-stack applications and backend services using Node.js, NestJS, TypeScript, Nuxt, Symfony, and Ruby on Rails. Built APIs, authentication, business logic, database integrations, and user-facing functionality for applications used internally within the company.</p>
+      <p>Worked with Nuxt and Symfony together on full-stack applications, and used Docker and Kubernetes to support development and deployment workflows.</p>
+      <p class="tools"><b>Tools:</b> JavaScript • TypeScript • Node.js • NestJS • Nuxt • Symfony • Ruby • Ruby on Rails • PostgreSQL • Docker • Kubernetes • REST APIs • GitHub Actions</p>
+    </div>
+  </div>
+  <div class="entry gap">
+    <div class="head"><span><b>Mjekrra Store,</b> Pristina, Kosovo</span><span class="where"><i>05/2024 – 10/2024</i></span></div>
+    <div class="body">
+      <p>Designed and developed a custom Shopify e-commerce store end-to-end, implementing commerce functionality, responsive design, performance optimizations, and technical SEO.</p>
+      <p class="tools"><b>Tools:</b> JavaScript • Liquid • Shopify • Technical SEO</p>
+    </div>
+  </div>
+</section>
+</body>
+</html>

@@ -15,6 +15,7 @@ export const portfolio: Portfolio = {
     intro:
       'Full-stack engineer, 5+ years on production systems: backend-heavy applications, e-commerce and payments. I work mostly in PHP, Laravel, Vue and React on PostgreSQL and MySQL, with Symfony, Nuxt, NestJS and Node.js on recent projects.\n\nMost of my work sits around payment and checkout systems, commerce platform integrations and migrations, and the backend architecture behind them. I own complex systems on my own, from technical design through deployment, production support and long-term maintenance.',
     email: 'asllanidardan@gmail.com',
+    cv: '/Dardan_Asllani_CV.pdf',
     socials: [
       { label: 'LinkedIn', url: 'https://www.linkedin.com/in/dardan-a-3669b6182/' },
     ],

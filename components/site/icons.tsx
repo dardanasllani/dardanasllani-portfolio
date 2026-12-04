@@ -17,6 +17,16 @@ export function OutIcon() {
   )
 }
 
+export function DownloadIcon() {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M8 2.5v8" />
+      <path d="m4.5 7 3.5 3.5L11.5 7" />
+      <path d="M3 13.5h10" />
+    </svg>
+  )
+}
+
 export function ArrowIcon() {
   return (
     <svg viewBox="0 0 16 16" aria-hidden="true">

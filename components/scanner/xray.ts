@@ -5,7 +5,26 @@
 // Pass 2: a full-screen pass turns that into baggage-scanner false colour:
 // orange for light, green for mixed, blue for dense, near-black where it piles up,
 // with edge enhancement, sensor noise and the lens' magnifying rim.
-import * as THREE from 'three';
+import {
+  AddEquation,
+  BufferGeometry,
+  CustomBlending,
+  DoubleSide,
+  Float32BufferAttribute,
+  FloatType,
+  HalfFloatType,
+  Mesh,
+  NearestFilter,
+  OneFactor,
+  OrthographicCamera,
+  RGBAFormat,
+  Scene,
+  ShaderMaterial,
+  Vector2,
+  Vector3,
+  WebGLRenderTarget,
+  WebGLRenderer,
+} from 'three';
 
 const REF = 1000; // camera distance to the z = 0 plane
 
@@ -29,6 +48,33 @@ const densityFS = /* glsl */ `
   }
 `;
 
+// a flat image that writes density straight from a map (the portrait). The map
+// is two grey halves: on top how dark the photo was (with local contrast), below
+// the cut-out mask. Darkness sets how much material and what kind: skin reads
+// as light material (orange), hair and beard as mixed (green), the dark shirt as
+// dense (blue). The mask only thins it, so the soft edges keep their colour.
+const imageVS = /* glsl */ `
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+
+const imageFS = /* glsl */ `
+  uniform sampler2D tP;
+  uniform float uK;       // material per unit of darkness
+  uniform vec2 uMu;       // the post pass's absorption per light / dense unit
+  varying vec2 vUv;
+  void main() {
+    float d = texture2D(tP, vec2(vUv.x, 0.5 + 0.5 * vUv.y)).r;
+    float m = texture2D(tP, vec2(vUv.x, 0.5 * vUv.y)).r;
+    float o = uK * pow(d, 0.9) * m;                          // total optical depth
+    float z = mix(0.08, 0.85, smoothstep(0.35, 0.92, d));    // share that is dense
+    gl_FragColor = vec4(o * (1.0 - z) / uMu.x, o * z / uMu.y, 0.0, 1.0);
+  }
+`;
+
 const postVS = /* glsl */ `
   void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }
 `;
@@ -37,8 +83,7 @@ const postFS = /* glsl */ `
   uniform sampler2D tD;
   uniform vec2 uRes;
   uniform vec3 uLens;     // centre x, y (buffer px, bottom origin), radius (buffer px)
-  uniform float uMode;    // 0 lens, 1 band
-  uniform float uFull;    // 0..1, how far the lens has widened
+  uniform float uRim;     // 0..1, how much loupe and glass rim (0 in a full scan and on phones)
   uniform float uTime;
   uniform float uDpr;
   uniform vec2 uMu;       // absorption per unit of light / dense material
@@ -58,7 +103,7 @@ const postFS = /* glsl */ `
     vec2 p = gl_FragCoord.xy;
     vec2 q = p;
     float d = length(p - uLens.xy) / max(uLens.z, 1.0);
-    float rimK = (1.0 - uFull) * (1.0 - step(0.5, uMode));
+    float rimK = uRim;
     // loupe: slight overall magnification, stronger toward the rim
     float mag = 1.0 + rimK * (0.035 + 0.12 * smoothstep(0.62, 1.0, d));
     q = uLens.xy + (p - uLens.xy) / mag;
@@ -102,31 +147,31 @@ const postFS = /* glsl */ `
   }
 `;
 
-export type DensityMaterials = { organic: THREE.ShaderMaterial; mixed: THREE.ShaderMaterial; metal: THREE.ShaderMaterial }
+export type DensityMaterials = { organic: ShaderMaterial; mixed: ShaderMaterial; metal: ShaderMaterial; image: ShaderMaterial }
 
-export type XrayFrame = {
+type XrayFrame = {
   scrollY: number
   lens: { x: number; y: number; r: number }
-  mode: 'lens' | 'band'
-  full: number
+  /** 1 for the desktop lens's loupe and glass rim, fading to 0 in a full scan; 0 on phones */
+  rim: number
   time: number
   /** [x, y, w, h] in CSS px, top-left origin: the only region drawn */
   box: [number, number, number, number]
 }
 
-export type Xray = {
-  renderer: THREE.WebGLRenderer
-  scene: THREE.Scene
+type Xray = {
+  scene: Scene
   materials: DensityMaterials
   setSize(w: number, h: number, dpr: number): void
   render(f: XrayFrame): void
+  clear(): void
   dispose(): void
 }
 
 export function createXray(canvas: HTMLCanvasElement): Xray | null {
-  let renderer: THREE.WebGLRenderer;
+  let renderer: WebGLRenderer;
   try {
-    renderer = new THREE.WebGLRenderer({
+    renderer = new WebGLRenderer({
       canvas,
       antialias: false,
       alpha: true,
@@ -145,66 +190,75 @@ export function createXray(canvas: HTMLCanvasElement): Xray | null {
   renderer.autoClear = false;
   renderer.setClearColor(0x000000, 0);
 
-  const type = ext.has('EXT_float_blend') ? THREE.FloatType : THREE.HalfFloatType;
-  const rt = new THREE.WebGLRenderTarget(4, 4, {
+  const type = ext.has('EXT_float_blend') ? FloatType : HalfFloatType;
+  const rt = new WebGLRenderTarget(4, 4, {
     type,
-    format: THREE.RGBAFormat,
-    minFilter: THREE.NearestFilter,
-    magFilter: THREE.NearestFilter,
+    format: RGBAFormat,
+    minFilter: NearestFilter,
+    magFilter: NearestFilter,
     depthBuffer: false,
     generateMipmaps: false,
   });
 
-  const makeMat = (w: [number, number]) => new THREE.ShaderMaterial({
-    uniforms: { uW: { value: new THREE.Vector2(w[0], w[1]) }, uRef: { value: REF } },
-    vertexShader: densityVS,
-    fragmentShader: densityFS,
-    side: THREE.DoubleSide,
+  const additive = {
     depthTest: false,
     depthWrite: false,
     transparent: true,
-    blending: THREE.CustomBlending,
-    blendEquation: THREE.AddEquation,
-    blendSrc: THREE.OneFactor,
-    blendDst: THREE.OneFactor,
-    blendEquationAlpha: THREE.AddEquation,
-    blendSrcAlpha: THREE.OneFactor,
-    blendDstAlpha: THREE.OneFactor,
+    blending: CustomBlending,
+    blendEquation: AddEquation,
+    blendSrc: OneFactor,
+    blendDst: OneFactor,
+    blendEquationAlpha: AddEquation,
+    blendSrcAlpha: OneFactor,
+    blendDstAlpha: OneFactor,
+  } as const;
+  const makeMat = (w: [number, number]) => new ShaderMaterial({
+    uniforms: { uW: { value: new Vector2(w[0], w[1]) }, uRef: { value: REF } },
+    vertexShader: densityVS,
+    fragmentShader: densityFS,
+    side: DoubleSide,
+    ...additive,
   });
 
+  const MU = new Vector2(2.4, 5.6);   // absorption per unit of light / dense material
   const materials: DensityMaterials = {
     organic: makeMat([1, 0]),        // plastics, rubber, paper
     mixed: makeMat([0.85, 0.24]),    // aluminium castings, sheet
     metal: makeMat([0, 1]),          // steel, brass, copper
+    image: new ShaderMaterial({
+      uniforms: { tP: { value: null }, uK: { value: 1.6 }, uMu: { value: MU } },
+      vertexShader: imageVS,
+      fragmentShader: imageFS,
+      ...additive,
+    }),
   };
 
-  const scene = new THREE.Scene();
-  const camera = new THREE.OrthographicCamera(0, 1, 0, -1, 1, REF * 3);
+  const scene = new Scene();
+  const camera = new OrthographicCamera(0, 1, 0, -1, 1, REF * 3);
   camera.position.set(0, 0, REF);
 
-  const postGeo = new THREE.BufferGeometry();
-  postGeo.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3));
-  const post = new THREE.ShaderMaterial({
+  const postGeo = new BufferGeometry();
+  postGeo.setAttribute('position', new Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3));
+  const post = new ShaderMaterial({
     uniforms: {
       tD: { value: rt.texture },
-      uRes: { value: new THREE.Vector2(1, 1) },
-      uLens: { value: new THREE.Vector3() },
-      uMode: { value: 0 },
-      uFull: { value: 0 },
+      uRes: { value: new Vector2(1, 1) },
+      uLens: { value: new Vector3() },
+      uRim: { value: 1 },
       uTime: { value: 0 },
       uDpr: { value: 1 },
-      uMu: { value: new THREE.Vector2(2.4, 5.6) },
+      uMu: { value: MU },
     },
     vertexShader: postVS,
     fragmentShader: postFS,
     depthTest: false,
     depthWrite: false,
   });
-  const postMesh = new THREE.Mesh(postGeo, post);
+  const postMesh = new Mesh(postGeo, post);
   postMesh.frustumCulled = false;
-  const postScene = new THREE.Scene();
+  const postScene = new Scene();
   postScene.add(postMesh);
-  const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const postCam = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
 
   let W = 1, H = 1, DPR = 1, SS = 1;
 
@@ -222,7 +276,7 @@ export function createXray(canvas: HTMLCanvasElement): Xray | null {
     post.uniforms.uDpr.value = dpr;
   }
 
-  function render({ scrollY, lens, mode, full, time, box }: XrayFrame) {
+  function render({ scrollY, lens, rim, time, box }: XrayFrame) {
     camera.position.y = -scrollY;
     camera.updateMatrixWorld();
 
@@ -231,7 +285,7 @@ export function createXray(canvas: HTMLCanvasElement): Xray | null {
     const x2 = Math.min(W, Math.ceil(box[0] + box[2]));
     const y2 = Math.min(H, Math.ceil(box[1] + box[3]));
     const bw = Math.max(0, x2 - x), bh = Math.max(0, y2 - y);
-    if (bw === 0 || bh === 0) { renderer.setScissorTest(false); renderer.setRenderTarget(null); renderer.clear(); return; }
+    if (bw === 0 || bh === 0) { clear(); return; }
 
     const k = DPR * SS;
     rt.scissor.set(Math.floor(x * k), Math.floor((H - y2) * k), Math.ceil(bw * k), Math.ceil(bh * k));
@@ -242,26 +296,34 @@ export function createXray(canvas: HTMLCanvasElement): Xray | null {
 
     const u = post.uniforms;
     u.uLens.value.set(lens.x * DPR, (H - lens.y) * DPR, lens.r * DPR);
-    u.uMode.value = mode === 'band' ? 1 : 0;
-    u.uFull.value = full;
+    u.uRim.value = rim;
     u.uTime.value = time;
 
+    // no full clear first: the canvas does not preserve its drawing buffer, so
+    // the browser hands back a cleared one each frame, and the pass below
+    // paints every pixel of the box
     renderer.setRenderTarget(null);
-    renderer.setScissorTest(false);
-    renderer.clear();
     renderer.setScissor(x, H - y2, bw, bh);
     renderer.setScissorTest(true);
     renderer.render(postScene, postCam);
+  }
+
+  // leave the canvas transparent
+  function clear() {
+    renderer.setScissorTest(false);
+    renderer.setRenderTarget(null);
+    renderer.clear();
   }
 
   function dispose() {
     rt.dispose();
     postGeo.dispose();
     post.dispose();
+    materials.image.uniforms.tP.value?.dispose();
     Object.values(materials).forEach((m) => m.dispose());
-    scene.traverse((o) => { if (o instanceof THREE.Mesh) o.geometry.dispose(); });
+    scene.traverse((o) => { if (o instanceof Mesh) o.geometry.dispose(); });
     renderer.dispose();
   }
 
-  return { renderer, scene, materials, setSize, render, dispose };
+  return { scene, materials, setSize, render, clear, dispose };
 }

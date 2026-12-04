@@ -42,6 +42,7 @@ html {
 }
 
 body {
+  position: relative; /* the belts span the whole document */
   margin: 0;
   font-family: var(--f-sans);
   font-size: clamp(16px, 0.28vw + 14.8px, 18px);
@@ -104,7 +105,107 @@ ul { padding: 0; list-style: none; }
   contain: strict;
 }
 .gl .lens-layer { display: block; }
+.xr-track { position: absolute; inset: 0; }
 .xray-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* Phones (tap mode): the scanner gantry. The page is the conveyor belt and
+   travels through a scanner fixed across the screen. The layers are inverted:
+   the X-ray (.lens-layer) lies UNDER the real page, page-sized, so it scrolls
+   natively with the text; a fixed paper cover with a window at the gantry hides
+   it everywhere else; the real page (no backgrounds of its own) sits on top.
+   Nothing is placed by script while the page scrolls: iOS scrolls on its own
+   thread and tells the page late, so anything script-placed per scroll lags. */
+:root {
+  --g-h: clamp(150px, 21lvh, 196px);
+  --g-top: calc(55lvh - var(--g-h) / 2);
+  --bar-b: 64px;   /* the header's bottom edge (the engine measures it) */
+  /* how far the gantry rides at the ends of the page: up to just under the
+     header over the first --g-rise of scroll, down to the bottom over the last
+     --g-fall, so every part of the page passes through the window */
+  --g-rise: max(0px, calc(var(--g-top) - var(--bar-b) - 6px));
+  --g-fall: max(0px, calc(100svh - var(--g-top) - var(--g-h) - 6px));
+}
+.mode-tap .lens-layer { position: absolute; inset: 0; z-index: -2; background: var(--xr-bg); }
+.mode-tap .xray-canvas { inset: 0 auto auto 0; will-change: transform; }
+.mode-tap .lens-ring { display: none; }
+.cover-clip, .gantry { display: none; }
+.gl.mode-tap .cover-clip {
+  display: block;
+  position: fixed;
+  left: 0;
+  /* a screen of paper above and below the visible one: the gantry rides up and
+     down at the ends of the page, and iOS Safari draws the page under its
+     floating toolbar, past the bottom of 100lvh */
+  top: -100vh;
+  top: -100lvh;
+  width: 100%;
+  height: 300vh;
+  height: 300lvh;
+  z-index: -1;
+  pointer-events: none;
+}
+.cover-clip > i { position: absolute; left: 0; right: 0; background: var(--paper); }
+.gc-t { top: 0; height: calc(100lvh + var(--g-top)); }
+.gc-b { top: calc(100lvh + var(--g-top) + var(--g-h)); bottom: 0; }
+
+/* the scanner bed: a faint fixed grid under the text, so the window reads as a
+   scanner screen even between machines; the page slides across it */
+.gc-w {
+  top: calc(100lvh + var(--g-top));
+  height: var(--g-h);
+  background:
+    linear-gradient(rgb(44 89 166 / 0.11) 1px, transparent 1px) 0 0 / 100% 22px,
+    linear-gradient(90deg, rgb(44 89 166 / 0.11) 1px, transparent 1px) 50% 0 / 22px 100%;
+}
+.cover-clip > .gc-w { background-color: transparent; }
+
+/* the gantry's hardware, over the page: hairline edges (like the lens ring's),
+   corner brackets out in the margins, a soft shade at each edge and a slow scan line */
+.gl.mode-tap .gantry {
+  display: block;
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--g-top);
+  height: var(--g-h);
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+  border-block: 1px solid rgb(26 31 35 / 0.3);
+  background:
+    linear-gradient(rgb(16 30 48 / 0.09), transparent 16px),
+    linear-gradient(0deg, rgb(16 30 48 / 0.09), transparent 16px);
+}
+.g-c { position: absolute; width: 11px; height: 11px; border: 0 solid rgb(26 31 35 / 0.6); }
+.g-c-tl { left: 9px; top: 4px; border-width: 1.5px 0 0 1.5px; }
+.g-c-tr { right: 9px; top: 4px; border-width: 1.5px 1.5px 0 0; }
+.g-c-bl { left: 9px; bottom: 4px; border-width: 0 0 1.5px 1.5px; }
+.g-c-br { right: 9px; bottom: 4px; border-width: 0 1.5px 1.5px 0; }
+.g-sweep {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(224 128 31 / 0.55) 16%, rgb(224 128 31 / 0.55) 84%, transparent);
+  box-shadow: 0 0 6px rgb(224 128 31 / 0.35);
+  animation: g-sweep 4.2s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes g-sweep { to { transform: translateY(calc(var(--g-h) - 3px)); } }
+/* the ride at the ends of the page, driven by the scroll itself (no script):
+   translate for the top stretch, transform for the bottom one, so they don't
+   fight. Browsers without scroll timelines keep the gantry mid-screen. */
+@supports (animation-timeline: scroll()) {
+  .gl.mode-tap :is(.gantry, .cover-clip) {
+    animation: g-rise linear both, g-fall linear both;
+    animation-timeline: scroll(root), scroll(root);
+    animation-range: 0 var(--g-rise), calc(100% - var(--g-fall)) 100%;
+  }
+}
+@keyframes g-rise { from { translate: 0 calc(-1 * var(--g-rise)); } to { translate: 0 0; } }
+@keyframes g-fall { from { transform: none; } to { transform: translateY(var(--g-fall)); } }
 .inside {
   position: absolute;
   left: 0;
@@ -200,7 +301,8 @@ ul { padding: 0; list-style: none; }
 /* ---------- belt edges ---------- */
 
 .belt {
-  position: fixed;
+  /* part of the page, so the marks travel with the scroll natively */
+  position: absolute;
   top: 0;
   bottom: 0;
   width: var(--belt);
@@ -217,11 +319,9 @@ ul { padding: 0; list-style: none; }
 /* ---------- lens chrome ---------- */
 
 .lens-ring,
-.readout,
-.band-edge { display: none; }
+.readout { display: none; }
 
-.gl.mode-lens .lens-ring { display: block; }
-.gl.mode-band .band-edge { display: block; }
+.gl .lens-ring,
 .gl .readout { display: block; }
 
 .lens-ring {
@@ -275,39 +375,21 @@ ul { padding: 0; list-style: none; }
 .c-bl { background: #3a67b8; }
 .readout.is-full .ro-hint { display: none; }
 .readout.is-full .ro-legend { display: flex; }
-.mode-band .ro-hint { display: none; }
+.mode-tap .ro-hint { display: none; }
 
 /* phones: a small chip in the header's free left slot (section name only),
-   so it never sits over copy; the band edges stay see-through */
-.mode-band .readout:not(.is-full) {
+   so it never sits over copy */
+.mode-tap .readout:not(.is-full) {
   font-size: 9.5px;
   padding: 2px 6px 2px 5px;
   display: flex;
   gap: 8px;
   align-items: center;
 }
-.mode-band .readout:not(.is-full) .ro-mech { display: none; }
-.mode-band .readout:not(.is-full) .ro-k { display: none; }
+.mode-tap .readout:not(.is-full) .ro-mech { display: none; }
+.mode-tap .readout:not(.is-full) .ro-k { display: none; }
 
 @keyframes blink { 50% { opacity: 0.25; } }
-
-.band-edge {
-  top: 0;
-  position: fixed;
-  left: 0;
-  right: 0;
-  z-index: 4;
-  pointer-events: none;
-  height: 9px;
-  /* see-through: a hairline and the roller dots only, copy stays readable */
-  background-image:
-    radial-gradient(circle at 50% 50%, rgb(26 31 35 / 0.6) 0 1.4px, rgb(26 31 35 / 0.16) 1.6px 3.1px, transparent 3.4px),
-    linear-gradient(var(--rule), var(--rule));
-  background-size: 13px 9px, 100% 1px;
-  background-repeat: repeat-x, no-repeat;
-}
-.band-top { background-position: 0 0, 0 100%; }
-.band-bottom { background-position: 0 0, 0 0; }
 
 /* ---------- layout ---------- */
 
@@ -338,7 +420,7 @@ ul { padding: 0; list-style: none; }
   margin-left: -0.045em;
   white-space: nowrap;
 }
-.name span { display: inline-block; }
+.name > span { display: inline-block; }
 
 .intro-grid {
   margin-top: clamp(36px, 5.4vw, 72px);
@@ -353,7 +435,7 @@ ul { padding: 0; list-style: none; }
   font-variation-settings: "wdth" 90;
   letter-spacing: -0.005em;
 }
-.lede span { display: block; }
+.lede > span { display: block; }
 .lede .lede-sub { color: var(--ink-2); font-weight: 440; }
 
 .intro-copy {
@@ -569,7 +651,7 @@ ul { padding: 0; list-style: none; }
   color: var(--ink-2);
   overflow-wrap: anywhere;
 }
-.contact-alt { margin-top: 26px; }
+.contact-alt { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 6px 28px; }
 
 .foot {
   border-top: 1px solid var(--rule);
@@ -632,6 +714,60 @@ ul { padding: 0; list-style: none; }
 .inside .note-k :is(.ln, .lt) { color: #fff !important; }
 .is-fullscan .inside :is(.name, .company, .sec-title, .contact-big) { opacity: 1; }
 .inside .stack-row li::after { color: rgb(176 84 16 / 0.6) !important; }
+/* a text selection on the page, mirrored onto the copy (selection.ts) */
+.mode-lens .inside *::highlight(xr-sel) { background-color: rgb(44 89 166 / 0.85); color: #fff; }
+
+/* tap mode: the real page sits above the X-ray, so the copy keeps only its
+   paper backings (they halo the real text over the machinery); its own glyphs,
+   rules and marks would only fringe the real ones. No filter or blend on the
+   page: iOS Safari does not blend a filtered page against the layers below
+   (it washed the page out grey on a real iPhone) */
+.mode-tap .inside .wrap,
+.mode-tap .inside .wrap * {
+  color: transparent !important;
+  text-shadow: none !important;
+  border-color: transparent !important;
+  outline-color: transparent !important;
+  text-decoration-color: transparent !important;
+}
+.mode-tap .inside .wrap *::before,
+.mode-tap .inside .wrap *::after { color: transparent !important; background: transparent !important; border-color: transparent !important; }
+.mode-tap .inside .note-k { background-color: transparent !important; }
+.mode-tap .inside svg { visibility: hidden; }
+/* tap mode: the real page's lines (split by lines.ts) that sit in the gantry's
+   window take the desktop X-ray colours, a whole line at a time. Only a class
+   flips while the page scrolls; nothing moves. A full scan lights every line. */
+.mode-tap #surface .xl { transition: color 0.12s linear; }
+.mode-tap #surface .xl:is(.is-xr, .is-fullscan .xl) { color: var(--xr-text); }
+.mode-tap #surface :is(.name, .company, .sec-title, .contact-big) .xl:is(.is-xr, .is-fullscan .xl) { color: var(--xr-display); }
+.mode-tap #surface .note .xl:is(.is-xr, .is-fullscan .xl) { color: var(--xr-ink); }
+.mode-tap #surface .note-k { transition: color 0.12s linear, background-color 0.12s linear, border-color 0.12s linear; }
+.mode-tap #surface .note-k:has(.is-xr),
+.mode-tap.is-fullscan #surface .note-k { color: #fff; background-color: var(--xr-bl); border-color: var(--xr-bl); }
+.mode-tap #surface .note-k .xl:is(.is-xr, .is-fullscan .xl) { color: #fff; }
+.mode-tap #surface a:has(.is-xr),
+.mode-tap.is-fullscan #surface a { text-decoration-color: rgb(176 84 16 / 0.6); }
+.mode-tap #surface .highlights li:has(> .xl.is-xr:first-child)::before,
+.mode-tap.is-fullscan #surface .highlights li::before { background: rgb(176 84 16 / 0.8); }
+.mode-tap #surface .stack-row li:has(.is-xr)::after,
+.mode-tap.is-fullscan #surface .stack-row li::after { color: rgb(176 84 16 / 0.6); }
+/* a button in the window turns into the desktop lens's: no fill, a rust
+   hairline, rust label and icon; link icons go rust with their line */
+.mode-tap #surface .btn { transition: color 0.12s linear, background-color 0.12s linear, outline-color 0.12s linear, box-shadow 0.12s linear; }
+.mode-tap #surface .btn:is(.is-xr, .is-fullscan .btn) {
+  background-color: transparent;
+  color: var(--xr-text);
+  outline: 1px solid rgb(176 84 16 / 0.8);
+  outline-offset: -1px;
+  box-shadow: none;
+}
+.mode-tap #surface a:has(.is-xr) svg,
+.mode-tap.is-fullscan #surface a svg { color: var(--xr-text); }
+/* selected text stays visible in the window, in the scanner's blue */
+.mode-tap #surface .xl:is(.is-xr, .is-fullscan .xl)::selection { background: rgb(44 89 166 / 0.85); color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  .mode-tap #surface :is(.xl, .note-k, .btn) { transition: none; }
+}
 
 /* ---------- held / full scan ---------- */
 .is-holding, .is-holding * { user-select: none !important; cursor: crosshair; }
@@ -644,7 +780,7 @@ ul { padding: 0; list-style: none; }
     line-height: 0.82;
     white-space: normal;
   }
-  .name span { display: block; }
+  .name > span { display: block; }
   .lede, .intro-copy, .job-head, .job-meta, .job-text, .stack-row h3, .stack-row ul,
   .stack .note, .edu .note, .contact .note, .edu-meta, .edu-body, .edu-extra, .contact-body { grid-column: 1 / -1; }
   .job-meta { grid-row: auto; padding-top: 12px; }
@@ -656,7 +792,10 @@ ul { padding: 0; list-style: none; }
   .edu-meta { padding-top: 0; margin-bottom: 6px; }
   .bar { padding: 10px 14px; }
   .bar-name { display: none; }
-  .bar-actions { gap: 10px; }
+  .bar-actions { gap: 12px; }
+  .bar-link { font-size: 0.84rem; padding: 8px 0; }
+  .bar .btn-small { font-size: 0.84rem; padding: 8px 11px; }
+  .bar-link, .bar .btn-small { white-space: nowrap; }
   .scan-toggle span {
     position: absolute; width: 1px; height: 1px; overflow: hidden;
     clip-path: inset(50%); white-space: nowrap;
@@ -666,8 +805,16 @@ ul { padding: 0; list-style: none; }
   .btn { padding: 14px 18px; }
 }
 
+@media (max-width: 350px) {
+  .bar { padding-inline: 10px; }
+  .bar-actions { gap: 8px; }
+  .bar-link, .bar .btn-small { font-size: 0.78rem; }
+  .bar .btn-small { padding: 8px 9px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ro-dot { animation: none; }
+  .g-sweep { display: none; }
   html { scroll-behavior: auto; }
   .bar, .bar-name, .btn, .contact-big .arrow, .lens-ring.is-full { transition: none; }
 }
@@ -698,7 +845,7 @@ ul { padding: 0; list-style: none; }
 @media print {
   @page { margin: 16mm 14mm; }
   html, body { background: #fff !important; color: #000 !important; }
-  .bar, .belt, .lens-layer, .lens-ring, .readout, .band-edge, .skip { display: none !important; }
+  .bar, .belt, .lens-layer, .cover-clip, .gantry, .lens-ring, .readout, .skip { display: none !important; }
   .wrap { padding-inline: 0; max-width: none; }
   .intro { padding: 0 0 20px; }
   .name { font-size: 44pt; white-space: normal; }
@@ -714,7 +861,7 @@ ul { padding: 0; list-style: none; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; font-weight: 400; overflow-wrap: anywhere; }
   /* A printed CV: compact, no web-only notes, the address printed instead of a mailto link */
   html, body { font-size: 10pt !important; line-height: 1.45; }
-  .note { display: none !important; }
+  .note, a[download] { display: none !important; }
   .job, .sec-head, .sec { padding-block: 8px !important; }
   .job { break-inside: auto; }
   .job > * { break-inside: avoid; }

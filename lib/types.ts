@@ -21,6 +21,8 @@ export type Profile = {
   location?: string
   intro?: string
   email?: string
+  /** Path of the downloadable CV PDF in public/ */
+  cv?: string
   socials?: Social[]
   stack?: StackGroup[]
   education?: School[]

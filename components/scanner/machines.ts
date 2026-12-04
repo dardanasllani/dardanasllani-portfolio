@@ -1,16 +1,40 @@
 // Procedural machinery, one machine (or a small set) per section, each one
 // matched to what that section says. Built from closed solids only, so the
-// density pass can measure real thickness. Units are local; main.js scales them.
-import * as THREE from 'three';
+// density pass can measure real thickness. Units are local; the engine scales them.
+import {
+  Box3,
+  BoxGeometry,
+  BufferGeometry,
+  CatmullRomCurve3,
+  Curve,
+  CylinderGeometry,
+  Euler,
+  ExtrudeGeometry,
+  Float32BufferAttribute,
+  Group,
+  LatheGeometry,
+  Material,
+  Mesh,
+  Object3D,
+  Path,
+  PlaneGeometry,
+  Scene,
+  Shape,
+  SphereGeometry,
+  TextureLoader,
+  TorusGeometry,
+  TubeGeometry,
+  Vector2 as V2,
+  Vector3 as V3,
+} from 'three';
 import type { StackGroup } from '@/lib/types';
 import type { DensityMaterials } from './xray';
 
-const { Vector2: V2, Vector3: V3 } = THREE;
 const TAU = Math.PI * 2;
 let MAT: DensityMaterials;
 
 type P2 = [number, number];
-export type Machine = { root: THREE.Group; update(t: number): void };
+type Machine = { root: Group; update(t: number): void };
 type HoleOpts = { bore?: number; hex?: number; holes?: number[]; windows?: number[]; saw?: boolean; x?: number; y?: number; z?: number };
 
 /* ------------------------------------------------------------------ */
@@ -19,7 +43,7 @@ type HoleOpts = { bore?: number; hex?: number; holes?: number[]; windows?: numbe
 
 // make every closed mesh wind outward (signed volume > 0), so front faces
 // really are the faces a ray enters through
-function orient<G extends THREE.BufferGeometry>(g: G): G {
+function orient<G extends BufferGeometry>(g: G): G {
   const pos = g.attributes.position;
   const idx = g.index;
   const n = idx ? idx.count : pos.count;
@@ -51,40 +75,40 @@ function orient<G extends THREE.BufferGeometry>(g: G): G {
   return g;
 }
 
-const box = (w: number, h: number, d: number) => orient(new THREE.BoxGeometry(w, h, d));
-const cyl = (r: number, L: number, seg = 22, r2 = r) => orient(new THREE.CylinderGeometry(r2, r, L, seg));
-const sphere = (r: number) => orient(new THREE.SphereGeometry(r, 20, 14));
-const torus = (R: number, r: number, seg = 44) => orient(new THREE.TorusGeometry(R, r, 10, seg));
-const Zx = <G extends THREE.BufferGeometry>(g: G): G => { g.rotateX(Math.PI / 2); g.computeBoundingSphere(); return g; };   // y axis -> z axis
-const Xx = <G extends THREE.BufferGeometry>(g: G): G => { g.rotateZ(-Math.PI / 2); g.computeBoundingSphere(); return g; };  // y axis -> x axis
+const box = (w: number, h: number, d: number) => orient(new BoxGeometry(w, h, d));
+const cyl = (r: number, L: number, seg = 22, r2 = r) => orient(new CylinderGeometry(r2, r, L, seg));
+const sphere = (r: number) => orient(new SphereGeometry(r, 20, 14));
+const torus = (R: number, r: number, seg = 44) => orient(new TorusGeometry(R, r, 10, seg));
+const Zx = <G extends BufferGeometry>(g: G): G => { g.rotateX(Math.PI / 2); g.computeBoundingSphere(); return g; };   // y axis -> z axis
+const Xx = <G extends BufferGeometry>(g: G): G => { g.rotateZ(-Math.PI / 2); g.computeBoundingSphere(); return g; };  // y axis -> x axis
 
 function pipe(rO: number, rI: number, L: number, seg = 34) {
   const pts = [new V2(rI, -L / 2), new V2(rO, -L / 2), new V2(rO, L / 2), new V2(rI, L / 2), new V2(rI, -L / 2)];
-  return orient(new THREE.LatheGeometry(pts, seg));
+  return orient(new LatheGeometry(pts, seg));
 }
 
 function lathe(profile: P2[], seg = 34) {
   const pts = profile.map(([x, y]) => new V2(x, y));
   pts.push(pts[0].clone());
-  return orient(new THREE.LatheGeometry(pts, seg));
+  return orient(new LatheGeometry(pts, seg));
 }
 
-function ext(shape: THREE.Shape, depth: number, curveSegments = 14) {
-  const g = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments });
+function ext(shape: Shape, depth: number, curveSegments = 14) {
+  const g = new ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments });
   g.translate(0, 0, -depth / 2);
   return orient(g);
 }
 
 function circlePath(x: number, y: number, r: number) {
-  const p = new THREE.Path();
+  const p = new Path();
   p.absarc(x, y, r, 0, TAU, true);
   return p;
 }
 
-function addHoles(s: THREE.Shape, o: HoleOpts = {}) {
+function addHoles(s: Shape, o: HoleOpts = {}) {
   if (o.bore) s.holes.push(circlePath(0, 0, o.bore));
   if (o.hex) {
-    const p = new THREE.Path();
+    const p = new Path();
     for (let i = 0; i <= 6; i++) {
       const a = i / 6 * TAU + Math.PI / 6;
       if (i === 0) p.moveTo(Math.cos(a) * o.hex, Math.sin(a) * o.hex); else p.lineTo(Math.cos(a) * o.hex, Math.sin(a) * o.hex);
@@ -101,7 +125,7 @@ function addHoles(s: THREE.Shape, o: HoleOpts = {}) {
       const base = i / n * TAU, next = (i + 1) / n * TAU;
       const ai0 = base + (w / 2) / r1, ai1 = next - (w / 2) / r1;
       const ao0 = base + (w / 2) / r2, ao1 = next - (w / 2) / r2;
-      const p = new THREE.Path();
+      const p = new Path();
       p.moveTo(Math.cos(ao0) * r2, Math.sin(ao0) * r2);
       p.absarc(0, 0, r2, ao0, ao1, false);
       p.lineTo(Math.cos(ai1) * r1, Math.sin(ai1) * r1);
@@ -115,7 +139,7 @@ function addHoles(s: THREE.Shape, o: HoleOpts = {}) {
 
 function gearShape(N: number, m: number, o: HoleOpts = {}) {
   const rp = m * N / 2, ra = rp + m, rr = rp - 1.25 * m, step = TAU / N;
-  const pts: THREE.Vector2[] = [];
+  const pts: V2[] = [];
   const P = (r: number, a: number) => new V2(Math.cos(a) * r, Math.sin(a) * r);
   for (let k = 0; k < N; k++) {
     const c = k * step;
@@ -125,25 +149,25 @@ function gearShape(N: number, m: number, o: HoleOpts = {}) {
       pts.push(P(rr, c - step * 0.5), P(rr, c - step * 0.3), P(rp - 0.2 * m, c - step * 0.22), P(ra, c - step * 0.12), P(ra, c + step * 0.12), P(rp - 0.2 * m, c + step * 0.22), P(rr, c + step * 0.3));
     }
   }
-  return addHoles(new THREE.Shape(pts), o);
+  return addHoles(new Shape(pts), o);
 }
 
 function discShape(r: number, o: HoleOpts = {}) {
-  const s = new THREE.Shape();
+  const s = new Shape();
   s.absarc(0, 0, r, 0, TAU, false);
   return addHoles(s, o);
 }
 
-function polyShape(pts: P2[]) { return new THREE.Shape(pts.map(([x, y]) => new V2(x, y))); }
+function polyShape(pts: P2[]) { return new Shape(pts.map(([x, y]) => new V2(x, y))); }
 
 // a wire along a curve, with both ends capped so it is a closed solid
-function wire(curve: THREE.Curve<THREE.Vector3>, segs: number, r: number, radial = 8) {
-  const tube = new THREE.TubeGeometry(curve, segs, r, radial, false);
+function wire(curve: Curve<V3>, segs: number, r: number, radial = 8) {
+  const tube = new TubeGeometry(curve, segs, r, radial, false);
   const pos = tube.attributes.position;
   const idx = tube.index!.array;
   const v = (i: number) => new V3().fromBufferAttribute(pos, i);
   const out: number[] = [];
-  const push = (...vs: THREE.Vector3[]) => { for (const p of vs) out.push(p.x, p.y, p.z); };
+  const push = (...vs: V3[]) => { for (const p of vs) out.push(p.x, p.y, p.z); };
   let flip = false;
   {
     const a = v(idx[0]), b = v(idx[1]), c = v(idx[2]);
@@ -156,7 +180,7 @@ function wire(curve: THREE.Curve<THREE.Vector3>, segs: number, r: number, radial
     if (flip) push(a, c, b); else push(a, b, c);
   }
   const R = radial + 1;
-  const cap = (ring: number, center: THREE.Vector3, outward: THREE.Vector3) => {
+  const cap = (ring: number, center: V3, outward: V3) => {
     for (let j = 0; j < radial; j++) {
       const b = v(ring * R + j), c = v(ring * R + j + 1);
       const n = b.clone().sub(center).cross(c.clone().sub(center));
@@ -165,14 +189,14 @@ function wire(curve: THREE.Curve<THREE.Vector3>, segs: number, r: number, radial
   };
   cap(0, curve.getPointAt(0), curve.getTangentAt(0).negate());
   cap(segs, curve.getPointAt(1), curve.getTangentAt(1));
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(out, 3));
+  const g = new BufferGeometry();
+  g.setAttribute('position', new Float32BufferAttribute(out, 3));
   g.computeBoundingSphere();
   tube.dispose();
   return g;
 }
 
-class Helix extends THREE.Curve<THREE.Vector3> {
+class Helix extends Curve<V3> {
   constructor(private R: number, private L: number, private turns: number) { super(); }
   getPoint(t: number, target = new V3()) {
     const a = t * this.turns * TAU;
@@ -243,39 +267,39 @@ function sampler(pts: P2[]) {
 }
 
 /* scene helpers */
-function add(p: THREE.Object3D, geo: THREE.BufferGeometry, mat: THREE.Material, x = 0, y = 0, z = 0, rz = 0) {
-  const m = new THREE.Mesh(geo, mat);
+function add(p: Object3D, geo: BufferGeometry, mat: Material, x = 0, y = 0, z = 0, rz = 0) {
+  const m = new Mesh(geo, mat);
   m.position.set(x, y, z);
   m.rotation.z = rz;
   p.add(m);
   return m;
 }
-function grp(p: THREE.Object3D, x = 0, y = 0, z = 0, rz = 0) {
-  const g = new THREE.Group();
+function grp(p: Object3D, x = 0, y = 0, z = 0, rz = 0) {
+  const g = new Group();
   g.position.set(x, y, z);
   g.rotation.z = rz;
   p.add(g);
   return g;
 }
 // place a unit-length (along y) mesh between two points in its parent's xy plane
-function between(m: THREE.Object3D, x0: number, y0: number, x1: number, y1: number) {
+function between(m: Object3D, x0: number, y0: number, x1: number, y1: number) {
   const dx = x1 - x0, dy = y1 - y0;
   m.position.x = (x0 + x1) / 2;
   m.position.y = (y0 + y1) / 2;
   m.rotation.z = Math.atan2(dy, dx) - Math.PI / 2;
   m.scale.y = Math.max(1e-3, Math.hypot(dx, dy));
 }
-function barBetween(p: THREE.Object3D, mat: THREE.Material, x0: number, y0: number, x1: number, y1: number, w: number, d: number, z = 0) {
+function barBetween(p: Object3D, mat: Material, x0: number, y0: number, x1: number, y1: number, w: number, d: number, z = 0) {
   const m = add(p, box(w, 1, d), mat, 0, 0, z);
   between(m, x0, y0, x1, y1);
   return m;
 }
-function pipeBetween(p: THREE.Object3D, mat: THREE.Material, x0: number, y0: number, x1: number, y1: number, rO: number, rI: number, z = 0) {
+function pipeBetween(p: Object3D, mat: Material, x0: number, y0: number, x1: number, y1: number, rO: number, rI: number, z = 0) {
   const L = Math.hypot(x1 - x0, y1 - y0);
   const m = add(p, pipe(rO, rI, L), mat, (x0 + x1) / 2, (y0 + y1) / 2, z, Math.atan2(y1 - y0, x1 - x0) - Math.PI / 2);
   return m;
 }
-function gear(p: THREE.Object3D, N: number, m: number, t: number, o: HoleOpts = {}, mat: THREE.Material = MAT.metal) {
+function gear(p: Object3D, N: number, m: number, t: number, o: HoleOpts = {}, mat: Material = MAT.metal) {
   const me = add(p, ext(gearShape(N, m, o), t), mat, o.x || 0, o.y || 0, o.z || 0);
   me.userData.N = N;
   return me;
@@ -288,7 +312,7 @@ const stepper = (p: number, snap = 0.2) => Math.floor(p) + smooth(0, snap, p - M
 const wrap = (x: number, a: number, b: number) => a + ((((x - a) % (b - a)) + (b - a)) % (b - a));
 
 // a parcel: light shell with an optional dense item inside
-function parcel(p: THREE.Object3D, w: number, h: number, d: number, inner?: string | null) {
+function parcel(p: Object3D, w: number, h: number, d: number, inner?: string | null) {
   const g = grp(p);
   d *= 1.4;
   add(g, box(w, h, d), MAT.organic);
@@ -309,7 +333,7 @@ function parcel(p: THREE.Object3D, w: number, h: number, d: number, inner?: stri
 // the sheet into a boxed part. Deploy: a crane lifts it off the line. Run: the
 // installed unit turns on its platform while a gauge keeps watch.
 function productionLine(): Machine {
-  const root = new THREE.Group();
+  const root = new Group();
   const BY = -0.55;                         // belt top
   const X0 = -2.7, X1 = 1.0;                // belt ends
   const S = { design: -2.0, build: -0.75, deploy: 0.55, run: 1.95 };
@@ -317,7 +341,7 @@ function productionLine(): Machine {
   // belt: two runs of rubber over a row of rollers
   add(root, box(X1 - X0 + 0.2, 0.035, 0.5), MAT.organic, (X0 + X1) / 2, BY - 0.02, 0);
   add(root, box(X1 - X0 + 0.2, 0.035, 0.5), MAT.organic, (X0 + X1) / 2, BY - 0.24, 0);
-  const rollers: THREE.Mesh[] = [];
+  const rollers: Mesh[] = [];
   for (let x = X0; x <= X1 + 0.01; x += 0.25) rollers.push(add(root, Zx(pipe(0.085, 0.04, 0.54, 22)), MAT.metal, x, BY - 0.13, 0));
   add(root, box(X1 - X0 + 0.5, 0.06, 0.12), MAT.mixed, (X0 + X1) / 2, BY - 0.38, -0.3);
   for (const x of [X0 + 0.1, (X0 + X1) / 2, X1 - 0.1]) add(root, box(0.07, 0.5, 0.1), MAT.mixed, x, BY - 0.62, -0.3);
@@ -395,7 +419,7 @@ function productionLine(): Machine {
 
   // parts on the line: a sheet until the press, a boxed part after it
   const D = 0.85, speed = 0.18, span = D * 5;
-  const items: { sheet: THREE.Mesh; boxed: THREE.Group; g: THREE.Group; k: number }[] = [];
+  const items: { sheet: Mesh; boxed: Group; g: Group; k: number }[] = [];
   for (let k = 0; k < 5; k++) {
     const g = grp(root);
     const sheet = add(g, box(0.38, 0.03, 0.4), MAT.organic, 0, 0.015, 0);
@@ -456,7 +480,7 @@ function productionLine(): Machine {
 // Woosa, marketplace payments: one inflow, a turbine, a manifold that splits
 // it into many payout lines, and a reserve tank on the side.
 function splitTurbine(): Machine {
-  const root = new THREE.Group();
+  const root = new Group();
   add(root, pipe(0.13, 0.1, 0.84), MAT.metal, 0, 1.06, 0);
   add(root, Zx(pipe(0.66, 0.6, 0.3)), MAT.mixed, 0, 0, 0);
   add(root, Zx(cyl(0.6, 0.02, 40)), MAT.organic, 0, 0, 0.17);
@@ -472,7 +496,7 @@ function splitTurbine(): Machine {
   add(root, Xx(pipe(0.12, 0.095, 2.6)), MAT.metal, 0.12, -1.0, 0);
   add(root, Xx(cyl(0.12, 0.04, 20)), MAT.metal, -1.18, -1.0, 0);
 
-  const outlets: { coin: THREE.Mesh; phase: number }[] = [];
+  const outlets: { coin: Mesh; phase: number }[] = [];
   for (let i = 0; i < 7; i++) {
     const x = -1.0 + i * (2.0 / 6);
     const og = grp(root, x, -1.08, 0, x * 0.3);
@@ -513,12 +537,12 @@ function splitTurbine(): Machine {
 // Woosa, supplier catalog imports: a metering star wheel lets parcels through
 // at a fixed pace (rate limits) onto a sorting rack; one shelf is part-filled.
 function sortingRack(): Machine {
-  const root = new THREE.Group();
+  const root = new Group();
   const chuteA = [-1.75, 1.2], chuteB = [-0.5, 0.78];
   barBetween(root, MAT.mixed, chuteA[0], chuteA[1], chuteB[0], chuteB[1], 0.035, 0.5);
   barBetween(root, MAT.mixed, chuteA[0], chuteA[1] + 0.02, chuteA[0], chuteA[1] + 0.22, 0.035, 0.5);
   const chuteAng = Math.atan2(chuteB[1] - chuteA[1], chuteB[0] - chuteA[0]);
-  const feedPar: THREE.Group[] = [];
+  const feedPar: Group[] = [];
   const kinds = ['bar', null, 'cells', 'disc'];
   for (let i = 0; i < 4; i++) feedPar.push(parcel(root, 0.22, 0.15, 0.32, kinds[i]));
 
@@ -532,7 +556,7 @@ function sortingRack(): Machine {
   // rack
   for (const x of [-0.72, 1.42]) add(root, cyl(0.026, 1.62, 12), MAT.metal, x, -0.42, 0);
   add(root, box(2.3, 0.05, 0.5), MAT.mixed, 0.35, -1.24, 0);
-  const shelves: { items: { g: THREE.Group; phase: number }[]; dir: number }[] = [];
+  const shelves: { items: { g: Group; phase: number }[]; dir: number }[] = [];
   const fillCounts = [4, 3, 1, 4];
   for (let s = 0; s < 4; s++) {
     const y = 0.08 - s * 0.36, tilt = (s % 2 ? 1 : -1) * 0.07;
@@ -540,7 +564,7 @@ function sortingRack(): Machine {
     add(sg, box(2.14, 0.032, 0.48), MAT.mixed);
     const lowX = (s % 2 ? -1 : 1) * 1.04;
     add(sg, box(0.03, 0.12, 0.48), MAT.mixed, lowX, 0.06, 0);
-    const items: { g: THREE.Group; phase: number }[] = [];
+    const items: { g: Group; phase: number }[] = [];
     const n = fillCounts[s];
     for (let i = 0; i < n; i++) {
       const w = 0.2 + ((i * 7 + s * 3) % 5) * 0.025, h = 0.12 + ((i * 3 + s) % 4) * 0.025;
@@ -579,7 +603,7 @@ function sortingRack(): Machine {
 // Woosa, background jobs: a clock train. Escape wheel, anchor and pendulum
 // tick the work forward at a steady beat; the barrel spring stores the drive.
 function clockTrain(): Machine {
-  const root = new THREE.Group();
+  const root = new Group();
   const E = [0.42, 0.2];
   const Esc = gear(root, 20, 0.036, 0.05, { x: E[0], y: E[1], z: 0.06, saw: true, windows: [4, 0.07, 0.25, 0.04], bore: 0.025 });
   const Ep = gear(root, 8, 0.025, 0.08, { x: E[0], y: E[1], z: -0.04 });
@@ -634,9 +658,9 @@ function clockTrain(): Machine {
 // Sogody: cart lanes merge into one checkout line; a ratchet and pawl only
 // lets the line move one step forward, never twice; a balance reconciles.
 function checkoutMerge(): Machine {
-  const root = new THREE.Group();
+  const root = new Group();
   const H = [-0.1, 0.22];
-  const lanes: { len: number; rollers: THREE.Mesh[]; items: { g: THREE.Group; phase: number }[] }[] = [];
+  const lanes: { len: number; rollers: Mesh[]; items: { g: Group; phase: number }[] }[] = [];
   const starts: P2[] = [[-1.8, 1.05], [-1.85, 0.5], [-1.8, -0.05]];
   starts.forEach((s, k) => {
     const e = [H[0] - 0.28, H[1] + 0.12 + (1 - k) * 0.06];
@@ -644,9 +668,9 @@ function checkoutMerge(): Machine {
     const len = Math.hypot(e[0] - s[0], e[1] - s[1]);
     const lg = grp(root, s[0], s[1], 0, ang);
     add(lg, box(len, 0.03, 0.42), MAT.mixed, len / 2, -0.12, 0);
-    const rollers: THREE.Mesh[] = [];
+    const rollers: Mesh[] = [];
     for (let x = 0.08; x < len; x += 0.15) rollers.push(add(lg, Zx(pipe(0.045, 0.028, 0.4, 20)), MAT.metal, x, -0.055, 0));
-    const items: { g: THREE.Group; phase: number }[] = [];
+    const items: { g: Group; phase: number }[] = [];
     for (let i = 0; i < 3; i++) {
       const w = 0.17 + ((i + k) % 3) * 0.03, h = 0.11 + ((i * 2 + k) % 3) * 0.02;
       const pg = parcel(lg, w, h, 0.3, ['cells', 'bar', 'disc', null][(i + k) % 4]);
@@ -664,7 +688,7 @@ function checkoutMerge(): Machine {
   add(root, box(X1 - X0, 0.03, 0.46), MAT.organic, (X0 + X1) / 2, Y - 0.12, 0);
   const endRollers = [X0, X1].map((x) => add(root, Zx(pipe(0.09, 0.03, 0.5, 26)), MAT.metal, x, Y - 0.03, 0));
   for (const x of [X0, X1]) add(root, Zx(cyl(0.02, 0.64, 10)), MAT.metal, x, Y - 0.03, 0);
-  const orders: THREE.Group[] = [];
+  const orders: Group[] = [];
   for (let i = 0; i < 2; i++) {
     const og = grp(root);
     add(og, box(0.36, 0.22, 0.36), MAT.organic);
@@ -688,7 +712,7 @@ function checkoutMerge(): Machine {
   const beam = grp(root, B[0], B[1], 0);
   add(beam, box(1.2, 0.045, 0.06), MAT.metal);
   const panL = grp(root), panR = grp(root);
-  for (const [pg, side] of [[panL, -1], [panR, 1]] as [THREE.Group, number][]) {
+  for (const [pg, side] of [[panL, -1], [panR, 1]] as [Group, number][]) {
     add(pg, lathe([[0, -0.03], [0.22, -0.03], [0.25, 0.02], [0.23, 0.02], [0.2, -0.01], [0, -0.01]]), MAT.mixed);
     for (const dx of [-0.2, 0.2]) { const wbar = add(pg, box(0.008, 1, 0.012), MAT.metal); between(wbar, dx, 0, 0, 0.42); }
     if (side < 0) { add(pg, cyl(0.07, 0.1, 18), MAT.metal, -0.06, 0.04, 0); add(pg, cyl(0.05, 0.08, 18), MAT.metal, 0.08, 0.03, 0); }
@@ -718,7 +742,7 @@ function checkoutMerge(): Machine {
       });
       const tilt = 0.05 * Math.sin(t * 0.5);
       beam.rotation.z = tilt;
-      for (const [pg, side] of [[panL, -1], [panR, 1]] as [THREE.Group, number][]) {
+      for (const [pg, side] of [[panL, -1], [panR, 1]] as [Group, number][]) {
         pg.position.set(B[0] + side * 0.58 * Math.cos(tilt), B[1] + side * 0.58 * Math.sin(tilt) - 0.44, 0);
       }
     },
@@ -728,7 +752,7 @@ function checkoutMerge(): Machine {
 // Golden Web: a Y-junction with a flap that sends traffic two ways (A/B tests)
 // into two collectors, and a flyball governor keeping speed in check.
 function splitterGovernor(): Machine {
-  const root = new THREE.Group();
+  const root = new Group();
   const J = [-0.55, 0.45];
   add(root, pipe(0.12, 0.092, 0.74), MAT.metal, J[0], J[1] + 0.52, 0);
   add(root, box(0.36, 0.3, 0.32), MAT.mixed, J[0], J[1] + 0.06, 0);
@@ -738,14 +762,14 @@ function splitterGovernor(): Machine {
   const flap = grp(root, J[0], J[1] + 0.05, 0);
   add(flap, box(0.035, 0.3, 0.2), MAT.metal, 0, -0.15, 0);
   add(flap, Zx(cyl(0.03, 0.4, 12)), MAT.metal);
-  const fills: THREE.Mesh[] = [];
+  const fills: Mesh[] = [];
   for (const P of [A, Bp]) {
     add(root, pipe(0.27, 0.25, 0.72), MAT.mixed, P[0], P[1] - 0.42, 0);
     add(root, cyl(0.27, 0.03, 34), MAT.mixed, P[0], P[1] - 0.79, 0);
     const fg = cyl(0.245, 1, 34); fg.translate(0, 0.5, 0);
     fills.push(add(root, fg, MAT.organic, P[0], P[1] - 0.77, 0));
   }
-  const balls: { m: THREE.Mesh; i: number }[] = [];
+  const balls: { m: Mesh; i: number }[] = [];
   for (let i = 0; i < 4; i++) balls.push({ m: add(root, sphere(0.06), MAT.mixed), i });
 
   // governor
@@ -757,7 +781,7 @@ function splitterGovernor(): Machine {
   const spin = grp(root, G[0], G[1], 0);
   const top = 0.95;
   add(spin, cyl(0.11, 0.08, 24), MAT.metal, 0, top + 0.05, 0);
-  const arms: { m: THREE.Mesh; s: number }[] = [], links: { m: THREE.Mesh; s: number }[] = [], ballsG: { m: THREE.Mesh; s: number }[] = [];
+  const arms: { m: Mesh; s: number }[] = [], links: { m: Mesh; s: number }[] = [], ballsG: { m: Mesh; s: number }[] = [];
   for (const s of [-1, 1]) {
     arms.push({ m: add(spin, cyl(0.022, 1, 10), MAT.metal), s });
     links.push({ m: add(spin, cyl(0.016, 1, 8), MAT.metal), s });
@@ -799,7 +823,7 @@ function splitterGovernor(): Machine {
 // Klan Kosova: a rotary press. A paper web runs off the reel through three
 // printing units to a folder and a stack of copies: a large public audience.
 function printingPress(): Machine {
-  const root = new THREE.Group();
+  const root = new Group();
   const reelC = [-1.6, -0.45];
   add(root, Zx(pipe(0.52, 0.12, 0.55, 44)), MAT.organic, reelC[0], reelC[1], 0);
   add(root, Zx(pipe(0.12, 0.07, 0.75, 20)), MAT.metal, reelC[0], reelC[1], 0);
@@ -814,7 +838,7 @@ function printingPress(): Machine {
   const guides = centers.map((c, i) => add(root, Zx(pipe([0.1, 0.12][i], 0.05, 0.6, 26)), MAT.metal, c[0], c[1], 0));
   const web = sampler(pts);
 
-  const units: { up: THREE.Mesh; dn: THREE.Mesh; gu: THREE.Mesh; gd: THREE.Mesh; ink: THREE.Mesh[] }[] = [];
+  const units: { up: Mesh; dn: Mesh; gu: Mesh; gd: Mesh; ink: Mesh[] }[] = [];
   for (const x of [-0.45, 0.3, 1.05]) {
     const up = add(root, Zx(pipe(0.2, 0.13, 0.56, 36)), MAT.metal, x, WY + 0.208, 0);
     const dn = add(root, Zx(pipe(0.2, 0.13, 0.56, 36)), MAT.metal, x, WY - 0.208, 0);
@@ -825,7 +849,7 @@ function printingPress(): Machine {
     units.push({ up, dn, gu, gd, ink });
   }
   add(root, box(3.1, 0.1, 0.12), MAT.mixed, 0.3, WY - 0.48, -0.42);
-  const marks: THREE.Mesh[] = [];
+  const marks: Mesh[] = [];
   for (let i = 0; i < 9; i++) marks.push(add(root, box(0.1, 0.018, 0.36), MAT.mixed));
   // folder and output stack
   add(root, ext(polyShape([[-0.26, 0], [0.26, 0], [0, -0.34]]), 0.04), MAT.mixed, 1.65, -0.42, 0.06);
@@ -854,7 +878,7 @@ function printingPress(): Machine {
 // Tactica: one hub, many different fittings: REST APIs and third-party services
 // coupled to client sites, each connection made with its own adapter.
 function integrationHub(): Machine {
-  const root = new THREE.Group();
+  const root = new Group();
   add(root, box(0.62, 0.62, 0.34), MAT.mixed);
   add(root, Zx(pipe(0.24, 0.2, 0.36)), MAT.metal);
   const imp = grp(root);
@@ -867,8 +891,8 @@ function integrationHub(): Machine {
     { a: -0.6, L: 1.05, r: 0.075, end: 'coupler' },
     { a: -2.05, L: 1.0, r: 0.1, end: 'reducer' },
   ];
-  const movers: { m: THREE.Mesh; L: number; k: number; dir: number }[] = [];
-  let wheel: THREE.Group | null = null;
+  const movers: { m: Mesh; L: number; k: number; dir: number }[] = [];
+  let wheel: Group | null = null;
   for (const arm of arms) {
     const g = grp(root, 0, 0, 0, arm.a - Math.PI / 2);   // local +y points outward
     add(g, pipe(arm.r, arm.r * 0.78, arm.L - 0.3), MAT.metal, 0, 0.3 + (arm.L - 0.3) / 2, 0);
@@ -915,10 +939,10 @@ function integrationHub(): Machine {
 // Vision Agency: a scissor lift carrying the same page on a phone, a tablet
 // and a laptop, rising and lowering: layouts that fit every screen.
 function scissorLift(): Machine {
-  const root = new THREE.Group();
+  const root = new Group();
   add(root, box(1.9, 0.08, 0.5), MAT.mixed, 0, -1.0, 0);
   for (const x of [-0.75, 0.75]) add(root, Zx(cyl(0.08, 0.1, 20)), MAT.metal, x, -1.1, 0);
-  const bars: { m: THREE.Mesh; s: number; k: number }[] = [], pins: THREE.Mesh[] = [];
+  const bars: { m: Mesh; s: number; k: number }[] = [], pins: Mesh[] = [];
   for (let s = 0; s < 3; s++) for (let k = 0; k < 2; k++) for (const z of [-0.16, 0.16]) bars.push({ m: add(root, box(0.055, 1, 0.05), MAT.metal, 0, 0, z), s, k });
   for (let i = 0; i < 10; i++) pins.push(add(root, Zx(cyl(0.035, 0.42, 14)), MAT.metal));
   const barrel = add(root, pipe(0.07, 0.05, 1, 20), MAT.metal);
@@ -972,12 +996,12 @@ function scissorLift(): Machine {
 // Stack: a tool board. Six rails, one per group, holding as many tools as
 // that group has entries.
 function toolRack(groups: StackGroup[]): Machine {
-  const root = new THREE.Group();
+  const root = new Group();
   const n = groups.length;
   const gap = 0.44;
   const topY = (n - 1) * gap / 2;
   for (const x of [-1.5, 1.5]) add(root, cyl(0.04, n * gap + 0.4, 12), MAT.metal, x, 0, 0);
-  const swing: { g: THREE.Group; k: number }[] = [];
+  const swing: { g: Group; k: number }[] = [];
   groups.forEach((grpData, r) => {
     const y = topY - r * gap;
     add(root, box(3.0, 0.045, 0.14), MAT.mixed, 0, y, 0);
@@ -1014,7 +1038,7 @@ function toolRack(groups: StackGroup[]): Machine {
 // Education: an open ring binder with a page turning, a spiral-bound notebook
 // for the exchange semester, and a drafting compass.
 function binderDesk(): Machine {
-  const root = new THREE.Group();
+  const root = new Group();
   const bg = grp(root, -0.25, 0.15, 0);
   add(bg, box(1.0, 1.35, 0.05), MAT.organic, -0.54, 0, 0);
   add(bg, box(1.0, 1.35, 0.05), MAT.organic, 0.54, 0, 0);
@@ -1058,7 +1082,7 @@ function binderDesk(): Machine {
 
 // Contact: an envelope with a letter sliding out, held by a paper clip.
 function envelope(): Machine {
-  const root = new THREE.Group();
+  const root = new Group();
   add(root, box(1.7, 1.05, 0.06), MAT.organic, 0, -0.05, -0.08);
   const letter = grp(root, 0, 0, 0);
   add(letter, box(1.42, 0.92, 0.05), MAT.organic);
@@ -1067,7 +1091,7 @@ function envelope(): Machine {
   add(root, ext(polyShape([[-0.85, -0.58], [0.85, -0.58], [0.85, 0.47], [0, -0.12], [-0.85, 0.47]]), 0.06), MAT.organic, 0, 0, 0.08);
   add(root, ext(polyShape([[-0.85, 0.47], [0.85, 0.47], [0, 1.0]]), 0.04), MAT.organic, 0, 0, -0.14);
   const clipPts = fillet([[0.06, -0.15], [0.06, 0.42], [-0.06, 0.42], [-0.06, -0.44], [0.1, -0.44], [0.1, 0.3], [-0.02, 0.3], [-0.02, -0.06]], [0.055, 0.055, 0.075, 0.075, 0.055, 0.055], 10).pts;
-  const clipCurve = new THREE.CatmullRomCurve3(clipPts.map(([x, y]) => new V3(x * 1.3, y * 1.3, 0)), false, 'centripetal');
+  const clipCurve = new CatmullRomCurve3(clipPts.map(([x, y]) => new V3(x * 1.3, y * 1.3, 0)), false, 'centripetal');
   add(root, wire(clipCurve, 220, 0.016, 8), MAT.metal, -0.6, 0.42, 0.16, -0.12);
   const stamp = grp(root, 0.6, 0.18, 0.12);
   add(stamp, box(0.3, 0.36, 0.03), MAT.organic);
@@ -1084,7 +1108,7 @@ function envelope(): Machine {
 // Mjekrra Store: a shop, as a vending machine. Spiral coils move goods to the
 // front, coins roll through the payment side: a store built end to end.
 function vendingMachine(): Machine {
-  const root = new THREE.Group();
+  const root = new Group();
   const D = 0.8;
   add(root, box(0.06, 2.5, D), MAT.mixed, -1.05, 0, 0);
   add(root, box(0.06, 2.5, D), MAT.mixed, 1.15, 0, 0);
@@ -1094,14 +1118,14 @@ function vendingMachine(): Machine {
   add(root, box(1.5, 1.7, 0.03), MAT.organic, -0.25, 0.3, 0.38);
 
   const pitch = 0.2, coilL = 1.4, x0 = -0.95;
-  const rows: { coil: THREE.Group; goods: { g: THREE.Group; k: number }[] }[] = [];
+  const rows: { coil: Group; goods: { g: Group; k: number }[] }[] = [];
   [0.85, 0.28, -0.29].forEach((y, r) => {
     add(root, box(1.52, 0.03, 0.7), MAT.mixed, -0.25, y - 0.2, 0);
     const holder = grp(root, -0.25, y - 0.07, 0, -Math.PI / 2);
     const coil = grp(holder);
     add(coil, spring(0.12, coilL, coilL / pitch, 0.014), MAT.metal);
     add(root, Zx(cyl(0.06, 0.2, 16)), MAT.metal, 0.47, y - 0.07, -0.25);
-    const goods: { g: THREE.Group; k: number }[] = [];
+    const goods: { g: Group; k: number }[] = [];
     for (let k = 0; k < 6; k++) {
       if ((k + r) % 4 === 3) continue;
       const g = grp(root, 0, y - 0.185, 0);
@@ -1130,7 +1154,7 @@ function vendingMachine(): Machine {
   const zig: P2[] = [[0.85, 0.92], [1.05, 0.62], [0.68, 0.3], [1.05, -0.05], [0.68, -0.4], [0.88, -0.75]];
   for (let i = 0; i < zig.length - 1; i++) barBetween(root, MAT.metal, zig[i][0], zig[i][1] - 0.05, zig[i + 1][0], zig[i + 1][1] - 0.05, 0.02, 0.3);
   const run = sampler(zig);
-  const coins: THREE.Mesh[] = [];
+  const coins: Mesh[] = [];
   for (let i = 0; i < 3; i++) coins.push(add(root, Zx(cyl(0.045, 0.02, 20)), MAT.metal));
   add(root, box(0.36, 0.3, 0.5), MAT.mixed, 0.86, -0.98, 0);
   for (let i = 0; i < 5; i++) add(root, cyl(0.06, 0.02, 18), MAT.metal, 0.82 + (i % 2) * 0.05, -1.08 + i * 0.022, 0);
@@ -1163,7 +1187,7 @@ function vendingMachine(): Machine {
 // pin stack to the shear line, the plug turns and the bolt draws back: an API
 // that only lets the right request through to the business logic behind it.
 function pinLock(): Machine {
-  const root = new THREE.Group();
+  const root = new Group();
   const R = 0.27, plugL = 1.5, shear = R;
   // housing: body below and the pin tower above the plug
   add(root, box(1.6, 0.16, 0.6), MAT.mixed, 0, -R - 0.1, 0);
@@ -1241,6 +1265,16 @@ function pinLock(): Machine {
   };
 }
 
+// The intro, beside the name: the owner, scanned. A flat image that writes its
+// density from a map made from a photo (public/scanner/portrait-density.jpg:
+// the wall cut away, darker = denser), so it shows only under the scanner.
+const PORTRAIT = { src: '/scanner/portrait-density.jpg', aspect: 400 / 481 };
+function portrait(): Machine {
+  const root = new Group();
+  add(root, new PlaneGeometry(PORTRAIT.aspect * 2, 2), MAT.image);
+  return { root, update() {} };
+}
+
 /* ------------------------------------------------------------------ */
 /* catalogue: which machine sits behind which section, and where       */
 /* ------------------------------------------------------------------ */
@@ -1248,6 +1282,7 @@ function pinLock(): Machine {
 type Place = { x: number; y: number; w: number; h: number };
 type Def = {
   anchor: string;          // id of the section element the machine sits behind
+  rect?: string;           // what d/m are fractions of, if not the anchor's box
   label: string;           // shown in the lens readout: what the mechanism is
   make: () => Machine;
   tilt: P2;
@@ -1260,17 +1295,17 @@ type Def = {
 type Box = { top: number; bottom: number; left: number; right: number };
 type Pose = { x: number; y: number; s: number; box: Box };
 
-export type MachineItem = Def & {
+type MachineItem = Def & {
   inst: Machine;
-  outer: THREE.Group;
-  size: THREE.Vector3;
-  center: THREE.Vector3;
+  outer: Group;
+  size: V3;
+  center: V3;
   lens: Pose | null;       // where it sits under the lens
   full: Pose | null;       // where it sits in a full scan
   docBox: Box | null;      // the box it currently covers
 };
 
-export type DocRect = { left: number; top: number; width: number; height: number };
+type DocRect = { left: number; top: number; width: number; height: number };
 
 // Desktop lens placements fill the reading column, so whatever the lens covers
 // shows a mechanism. In a full scan the job machines slide into the right
@@ -1304,6 +1339,8 @@ function catalogue(stack: StackGroup[]): Def[] {
       f: { x: GUT.x, y: 0.62, w: GUT.w, h: 0.66 } },
     { anchor: 'sogody-internal', label: 'sign-in lock', make: pinLock, tilt: [-0.22, -0.3], ...job(1.0),
       f: { x: GUT.x, y: 0.62, w: GUT.w, h: 0.66 } },
+    { anchor: 'intro', rect: 'portrait-slot', label: 'portrait', make: portrait, tilt: [0, 0],
+      d: { x: 0.5, y: 0.5, w: 1, h: 1 }, m: { x: 0.5, y: 0.5, w: 1, h: 1 } },
     { anchor: 'stack', label: 'tool board', make: () => toolRack(stack), tilt: [-0.14, -0.18],
       d: { x: 0.56, y: 0.56, w: 0.62, h: 0.74 }, m: { x: 0.5, y: 0.56, w: 1.0, h: 0.7 } },
     { anchor: 'education', label: 'ring binder', make: binderDesk, tilt: [-0.22, 0.2],
@@ -1313,18 +1350,18 @@ function catalogue(stack: StackGroup[]): Def[] {
   ];
 }
 
-export type Machines = ReturnType<typeof buildMachines>;
-
-export function buildMachines(materials: DensityMaterials, stack: StackGroup[]) {
+// onReady: called once the portrait's map has loaded (it draws nothing before)
+export function buildMachines(materials: DensityMaterials, stack: StackGroup[], onReady?: () => void) {
   MAT = materials;
+  new TextureLoader().load(PORTRAIT.src, (t) => { materials.image.uniforms.tP.value = t; onReady?.(); });
   const list: MachineItem[] = catalogue(stack).map((def) => {
     const inst = def.make();
-    const outer = new THREE.Group();
-    const tilt = new THREE.Group();
+    const outer = new Group();
+    const tilt = new Group();
     tilt.rotation.set(def.tilt[0], def.tilt[1], 0);
     inst.update(0);
     inst.root.updateMatrixWorld(true);
-    const bb = new THREE.Box3().setFromObject(inst.root);
+    const bb = new Box3().setFromObject(inst.root);
     const size = bb.getSize(new V3());
     const center = bb.getCenter(new V3());
     inst.root.position.set(-center.x, -center.y, -center.z);
@@ -1335,7 +1372,7 @@ export function buildMachines(materials: DensityMaterials, stack: StackGroup[]) 
 
   return {
     list,
-    add(scene: THREE.Scene) { for (const it of list) scene.add(it.outer); },
+    add(scene: Scene) { for (const it of list) scene.add(it.outer); },
     // rest: the document point the lens rests on before the pointer arrives
     layout(rectFor: (id: string) => DocRect | null, narrow: boolean, rest: { x: number; y: number } | null) {
       const pose = (it: MachineItem, r: DocRect, p: Place, focus: boolean): Pose => {
@@ -1344,7 +1381,7 @@ export function buildMachines(materials: DensityMaterials, stack: StackGroup[]) 
         if (focus && it.focus && rest) {
           // put the focus point (after the tilt) on the resting point
           const v = new V3(it.focus[0] - it.center.x, it.focus[1] - it.center.y, 0)
-            .applyEuler(new THREE.Euler(it.tilt[0], it.tilt[1], 0)).multiplyScalar(s);
+            .applyEuler(new Euler(it.tilt[0], it.tilt[1], 0)).multiplyScalar(s);
           x = rest.x - v.x;
           y = rest.y + v.y;
         }
@@ -1352,7 +1389,7 @@ export function buildMachines(materials: DensityMaterials, stack: StackGroup[]) 
         return { x, y, s, box: { top: y - hh, bottom: y + hh, left: x - hw, right: x + hw } };
       };
       for (const it of list) {
-        const r = rectFor(it.anchor);
+        const r = rectFor(it.rect ?? it.anchor);
         if (!r) { it.outer.visible = false; it.lens = it.full = it.docBox = null; continue; }
         it.lens = pose(it, r, narrow ? it.m : it.d, !narrow);
         it.full = narrow || !it.f ? it.lens : pose(it, r, it.f, false);
@@ -1362,8 +1399,10 @@ export function buildMachines(materials: DensityMaterials, stack: StackGroup[]) 
         it.outer.visible = true;
       }
     },
-    // e: 0 under the lens, 1 in a full scan; machines with a full-scan pose slide to it
+    // e: 0 under the lens, 1 in a full scan; machines with a full-scan pose slide to it.
+    // Returns how many machines are in the view band.
     update(t: number, viewTop: number, viewBottom: number, e = 0) {
+      let n = 0;
       for (const it of list) {
         if (!it.lens || !it.full) continue;
         const a = it.lens, b = it.full;
@@ -1374,10 +1413,12 @@ export function buildMachines(materials: DensityMaterials, stack: StackGroup[]) 
         const vis = bottom > viewTop && top < viewBottom;
         it.outer.visible = vis;
         if (!vis) continue;
+        n++;
         it.outer.position.set(a.x + (b.x - a.x) * k, -(a.y + (b.y - a.y) * k), 0);
         it.outer.scale.setScalar(a.s + (b.s - a.s) * k);
         it.inst.update(t);
       }
+      return n;
     },
     // the machine nearest a document point, within one anchor
     nearest(anchor: string, x: number, y: number): MachineItem | null {

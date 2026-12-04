@@ -16,6 +16,8 @@ npm run dev     # http://localhost:3000
 All content lives in `lib/content.ts` (profile, experience, projects, stack, education).
 Edit it, commit and push; Netlify rebuilds the site.
 
+The downloadable CV (`public/Dardan_Asllani_CV.pdf`) is built from `cv/cv.html`. Edit that file, then run `sh cv/build.sh` (needs Google Chrome).
+
 ## Deploy (Netlify)
 
 `netlify.toml` holds the build settings and declares the Next.js runtime plugin. The Netlify site
