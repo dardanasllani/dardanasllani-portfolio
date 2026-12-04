@@ -19,6 +19,7 @@ import {
   Path,
   PlaneGeometry,
   Scene,
+  ShaderMaterial,
   Shape,
   SphereGeometry,
   TextureLoader,
@@ -1275,6 +1276,30 @@ function portrait(): Machine {
   return { root, update() {} };
 }
 
+// Beside each company name (and the Mjekrra store's): the company's mark (the symbol only, never the
+// name), made the same way as the portrait (public/scanner/logo-<id>.jpg, the
+// background cut away), so it too shows only under the scanner. Each mark has
+// its own map, so its own copy of the image material.
+const LOGOS: Record<string, number> = {
+  woosa: 192 / 130,
+  sogody: 181 / 192,
+  'golden-web': 189 / 192,
+  'klan-kosova': 183 / 192,
+  tactica: 192 / 111,
+  'vision-agency': 166 / 192,
+  mjekrra: 133 / 192,
+};
+const logoMats = new Map<string, ShaderMaterial>();
+function logo(id: string): () => Machine {
+  return () => {
+    const root = new Group();
+    let mat = logoMats.get(id);
+    if (!mat) { mat = MAT.image.clone(); logoMats.set(id, mat); }
+    add(root, new PlaneGeometry(LOGOS[id] * 2, 2), mat);
+    return { root, update() {} };
+  };
+}
+
 /* ------------------------------------------------------------------ */
 /* catalogue: which machine sits behind which section, and where       */
 /* ------------------------------------------------------------------ */
@@ -1290,6 +1315,7 @@ type Def = {
   f?: Place;               // desktop full scan: clear of the text column (defaults to d)
   m: Place;                // narrow screens
   focus?: P2;              // desktop: this local point lands where the lens rests before the pointer arrives
+  start?: boolean;         // sit at the left edge of the box, not its centre (x is ignored)
 };
 
 type Box = { top: number; bottom: number; left: number; right: number };
@@ -1341,6 +1367,10 @@ function catalogue(stack: StackGroup[]): Def[] {
       f: { x: GUT.x, y: 0.62, w: GUT.w, h: 0.66 } },
     { anchor: 'intro', rect: 'portrait-slot', label: 'portrait', make: portrait, tilt: [0, 0],
       d: { x: 0.5, y: 0.5, w: 1, h: 1 }, m: { x: 0.5, y: 0.5, w: 1, h: 1 } },
+    ...Object.keys(LOGOS).map((id): Def => ({
+      anchor: id, rect: `logo-slot:${id}`, label: 'logo', make: logo(id), tilt: [0, 0], start: true,
+      d: { x: 0, y: 0.5, w: 1, h: 1 }, m: { x: 0, y: 0.5, w: 1, h: 1 },
+    })),
     { anchor: 'stack', label: 'tool board', make: () => toolRack(stack), tilt: [-0.14, -0.18],
       d: { x: 0.56, y: 0.56, w: 0.62, h: 0.74 }, m: { x: 0.5, y: 0.56, w: 1.0, h: 0.7 } },
     { anchor: 'education', label: 'ring binder', make: binderDesk, tilt: [-0.22, 0.2],
@@ -1353,7 +1383,9 @@ function catalogue(stack: StackGroup[]): Def[] {
 // onReady: called once the portrait's map has loaded (it draws nothing before)
 export function buildMachines(materials: DensityMaterials, stack: StackGroup[], onReady?: () => void) {
   MAT = materials;
-  new TextureLoader().load(PORTRAIT.src, (t) => { materials.image.uniforms.tP.value = t; onReady?.(); });
+  const loader = new TextureLoader();
+  loader.load(PORTRAIT.src, (t) => { materials.image.uniforms.tP.value = t; onReady?.(); });
+  logoMats.clear();
   const list: MachineItem[] = catalogue(stack).map((def) => {
     const inst = def.make();
     const outer = new Group();
@@ -1369,6 +1401,7 @@ export function buildMachines(materials: DensityMaterials, stack: StackGroup[], 
     outer.add(tilt);
     return { ...def, inst, outer, size, center, lens: null, full: null, docBox: null };
   });
+  logoMats.forEach((m, id) => loader.load(`/scanner/logo-${id}.jpg`, (t) => { m.uniforms.tP.value = t; onReady?.(); }));
 
   return {
     list,
@@ -1377,7 +1410,7 @@ export function buildMachines(materials: DensityMaterials, stack: StackGroup[], 
     layout(rectFor: (id: string) => DocRect | null, narrow: boolean, rest: { x: number; y: number } | null) {
       const pose = (it: MachineItem, r: DocRect, p: Place, focus: boolean): Pose => {
         const s = Math.min((p.w * r.width) / it.size.x, (p.h * r.height) / it.size.y);
-        let x = r.left + p.x * r.width, y = r.top + p.y * r.height;
+        let x = it.start ? r.left + (it.size.x * s) / 2 : r.left + p.x * r.width, y = r.top + p.y * r.height;
         if (focus && it.focus && rest) {
           // put the focus point (after the tilt) on the resting point
           const v = new V3(it.focus[0] - it.center.x, it.focus[1] - it.center.y, 0)

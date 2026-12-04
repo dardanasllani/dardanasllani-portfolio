@@ -68,7 +68,9 @@ const imageFS = /* glsl */ `
   varying vec2 vUv;
   void main() {
     float d = texture2D(tP, vec2(vUv.x, 0.5 + 0.5 * vUv.y)).r;
-    float m = texture2D(tP, vec2(vUv.x, 0.5 * vUv.y)).r;
+    // the mask's top edge meets the density half: filtering there must not
+    // leak a line along the top of the image
+    float m = texture2D(tP, vec2(vUv.x, 0.5 * vUv.y)).r * (1.0 - smoothstep(0.96, 0.99, vUv.y));
     float o = uK * pow(d, 0.9) * m;                          // total optical depth
     float z = mix(0.08, 0.85, smoothstep(0.35, 0.92, d));    // share that is dense
     gl_FragColor = vec4(o * (1.0 - z) / uMu.x, o * z / uMu.y, 0.0, 1.0);
@@ -319,9 +321,14 @@ export function createXray(canvas: HTMLCanvasElement): Xray | null {
     rt.dispose();
     postGeo.dispose();
     post.dispose();
-    materials.image.uniforms.tP.value?.dispose();
     Object.values(materials).forEach((m) => m.dispose());
-    scene.traverse((o) => { if (o instanceof Mesh) o.geometry.dispose(); });
+    // geometries, and the image materials' maps (the logos have their own copies)
+    scene.traverse((o) => {
+      if (!(o instanceof Mesh)) return;
+      o.geometry.dispose();
+      const m = o.material as ShaderMaterial;
+      if (m.uniforms?.tP) { m.uniforms.tP.value?.dispose(); m.dispose(); }
+    });
     renderer.dispose();
   }
 

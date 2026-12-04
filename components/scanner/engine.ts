@@ -181,6 +181,7 @@ export function startScanner(el: ScannerElements, stack: StackGroup[]): (() => v
     })
     machines.layout((id) => {
       if (id === 'portrait-slot') return portraitSlot(sy)
+      if (id.startsWith('logo-slot:')) return logoSlot(id.slice(10), sy)
       const n = document.getElementById(id)
       if (!n) return null
       const r = n.getBoundingClientRect()
@@ -213,6 +214,23 @@ export function startScanner(el: ScannerElements, stack: StackGroup[]): (() => v
     }
     if (edge - left < 56) return null
     return { left, top: top + sy, width: edge - left, height: bottom - top }
+  }
+
+  // right of a company name's text, as tall as its letters: the mark sits
+  // there, at the left of this box (up to twice as wide as it is tall)
+  function logoSlot(id: string, sy: number) {
+    const h = document.getElementById(`${id}-h`)
+    if (!h) return null
+    const rg = document.createRange()
+    rg.selectNodeContents(h)
+    const rects = rg.getClientRects()
+    const r = rects[rects.length - 1]
+    if (!r || !r.width) return null
+    const size = r.height * 0.78
+    const left = r.right + r.height * 0.32
+    const width = Math.min(size * 2, (S.narrow ? S.vw - 14 : h.getBoundingClientRect().right) - left)
+    if (width < size * 0.9) return null
+    return { left, top: r.top + sy + (r.height - size) / 2, width, height: size }
   }
 
   function sizeCanvas(force: boolean) {
