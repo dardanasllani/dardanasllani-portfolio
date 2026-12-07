@@ -186,7 +186,7 @@ export function startScanner(el: ScannerElements, stack: StackGroup[]): (() => v
       if (!n) return null
       const r = n.getBoundingClientRect()
       return { left: r.left, top: r.top + sy, width: r.width, height: r.height }
-    }, S.narrow, S.narrow ? null : (() => { const p = restPoint(); return p && { x: p.x, y: p.y + sy } })())
+    }, S.narrow)
     if (!tap && !S.hasPointer) parkLens()
     unwritten()
     S.label = ''
